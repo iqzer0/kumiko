@@ -17,7 +17,7 @@ Kumiko is inspired by and built on **[ttyx_](https://github.com/gwelr/ttyx_/)** 
 ## What you get
 
 - **Tiling terminal** — split horizontally, vertically, nest arbitrarily. Drag and drop between windows. Save and restore layouts as sessions. Synchronized input across terminals.
-- **Security-conscious by default** — paste review whenever a paste could run commands, bracketed-paste escape stripping, shell-quoted trigger substitutions, root/SSH visual indicators, core-dump protection and in-memory-only scrollback are all on out of the box; clipboard auto-clear and the dangerous-command paste alert are one toggle away. Plus a one-shortcut `Secure Clear`. Full list, including what is *not* covered, on the [Security features page](docs/security.md).
+- **Security-conscious by default** — paste review whenever a paste could run commands, bracketed-paste escape stripping, shell-quoted trigger substitutions, root/SSH visual indicators, core-dump protection and capped scrollback are all on out of the box; clipboard auto-clear and the dangerous-command paste alert are one toggle away. Plus a one-shortcut `Secure Clear`. Full list, including what is *not* covered, on the [Security features page](docs/security.md).
 - **No terminal junk** — the mouse wheel never types stray escape codes like `^[OA` into your commands, even in a tab a crashed program or dropped SSH session left in a bad state.
 - **Actively maintained** — crash fixes, new color schemes, release-build optimizations, a growing unit-test suite. See [What's new vs Tilix](docs/whats-new.md) for the feature-level comparison and the [changelog](CHANGELOG.md) for per-release notes.
 

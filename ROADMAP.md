@@ -7,7 +7,7 @@ A security-focused tiling terminal emulator for Linux/GNOME. Competes with GNOME
 ## Completed
 
 ### Security hardening (#27)
-- [x] In-memory-only scrollback with clamped limits (#23)
+- [x] Scrollback with clamped limits (#23)
 - [x] Core dump protection via `prctl(PR_SET_DUMPABLE)` (#23)
 - [x] Secure Clear action with Ctrl+Shift+L (#23)
 - [x] SSH session detection indicator (#22)

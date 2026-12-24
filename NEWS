@@ -1,3 +1,18 @@
+Version 2.0.1
+~~~~~~~~~~~~~
+Released: 2026-12-25
+
+Bugfixes:
+ * Constant redrawing no longer makes the X server use gigabytes of memory:
+   the buffer of every drawn frame was kept until the garbage collector ran
+ * Kumiko no longer aborts when a background image is set
+
+Notes:
+ * Security: the documentation wrongly said scrollback is never written to
+   disk. VTE keeps older lines in unnamed temporary files, encrypted when it
+   is built with GnuTLS. The Security page explains how to keep them off the
+   disk
+
 Version 2.0.0
 ~~~~~~~~~~~~~
 Released: 2026-10-22
