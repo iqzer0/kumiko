@@ -1303,6 +1303,7 @@ private:
             //impacting other chrome. If no scrollbar CSSProvider is loaded
             //then this drawing does not happen
             terminalBox.connectDraw(delegate bool(Context cr, Widget w) {
+                scope (exit) releaseCairo(cr);
                 if (sbProvider !is null) {
                     cr.save();
                     // Paint Transparent

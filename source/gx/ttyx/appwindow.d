@@ -1171,6 +1171,7 @@ private:
     }
 
     bool drawSideBarBadge(Context cr, Widget widget) {
+        scope (exit) releaseCairo(cr);
 
         // pw, ph, ps = percent width, height, size
         void drawBadge(double pw, double ph, double ps, RGBA fg, RGBA bg, int value) {

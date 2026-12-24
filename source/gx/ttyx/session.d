@@ -21,9 +21,8 @@
  *     background from AppWindow.getBackgroundImage and the temporary child
  *     surface are plain cairo.surface.Surface; ImageSurface.create ->
  *     cairo.global.imageSurfaceCreate, Context.create -> cairo.global.create.
- *     The explicit crChild.destroy()/isChildSurface.destroy() scope(exit) is
- *     dropped — cairo objects are wrapper/GC-managed in giD (gx.gtk.cairo
- *     precedent).
+ *     Contexts and temporary surfaces are released with
+ *     gx.gtk.cairo.releaseCairo, not left to the GC.
  *   - paned.setProperty("position-set", true) -> giD typed property setter
  *     paned.positionSet = true.
  *   - GtkAllocation -> gtk.types.Allocation (alias of the gdk.rectangle
@@ -1187,6 +1186,7 @@ private:
     }
 
     bool onDraw(Context cr, Widget w) {
+        scope (exit) releaseCairo(cr);
         AppWindow window = cast(AppWindow)getToplevel();
         if (window is null) return false;
         Container child = cast(Container) getVisibleChild();
@@ -1203,15 +1203,17 @@ private:
         cr.paint();
 
         //Draw child onto temporary image so it doesn't overdraw background
-        Surface isChildSurface = cr.getTarget().createSimilar(Content.ColorAlpha, child.getAllocatedWidth(), child.getAllocatedHeight());
+        Surface isChildSurface = createSimilarToTarget(cr, Content.ColorAlpha, child.getAllocatedWidth(), child.getAllocatedHeight());
         if (isChildSurface is null) {
             trace("****** ImageSurface is null");
             isChildSurface = imageSurfaceCreate(Format.Argb32, child.getAllocatedWidth(), child.getAllocatedHeight());
         }
         Context crChild = createContext(isChildSurface);
-        // Note: the GtkD original explicitly destroyed crChild/isChildSurface
-        // via scope(exit); giD cairo wrappers are GC-managed (gx.gtk.cairo
-        // precedent), so the explicit destroys are dropped.
+        // A window-sized pixmap per frame: never leave these to the GC.
+        scope (exit) {
+            releaseCairo(crChild);
+            releaseCairo(isChildSurface);
+        }
         propagateDraw(child, crChild);
         cr.setSourceSurface(isChildSurface, 0, 0);
         cr.setOperator(Operator.Over);

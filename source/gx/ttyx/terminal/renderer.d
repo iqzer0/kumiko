@@ -51,6 +51,7 @@ import vte.c.functions : vte_terminal_set_color_bold, vte_terminal_set_color_cur
     vte_terminal_set_color_highlight_foreground;
 import vte.c.types : VteTerminal;
 
+import gx.gtk.cairo : releaseCairo;
 import gx.gtk.color : adjustColor, contrast;
 import gx.gtk.vte : isVTEBackgroundDrawEnabled;
 import gx.ttyx.preferences;
@@ -355,6 +356,7 @@ public:
      * Connect to VTE's draw signal (before the drag highlight).
      */
     bool onDrawBadge(Context cr, Widget w) {
+        scope (exit) releaseCairo(cr);
 
         cr.save();
         double width = to!double(w.getAllocatedWidth());
@@ -437,6 +439,7 @@ public:
      * Connect to VTE's draw signal with Yes.After.
      */
     bool onDrawDragHighlight(Context cr, Widget w) {
+        scope (exit) releaseCairo(cr);
         import gtk.types : StateFlags;
         import gx.gtk.util : getStyleBackgroundColor;
 
