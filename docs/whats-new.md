@@ -34,7 +34,7 @@ The headline difference. Kumiko adds a **Preferences → Advanced → Security**
 ### Memory protection
 
 - **Core dump protection** — the process is marked non-dumpable via `prctl(PR_SET_DUMPABLE, 0)`, blocking `/proc/pid/mem` reads and core-dump generation. Disable from preferences if you need to attach GDB.
-- **In-memory-only scrollback** — the unlimited scrollback option was removed; the scrollback is capped at 256–999,999 lines and kept entirely in memory. VTE never writes history to disk.
+- **Capped scrollback** — the unlimited scrollback option was removed; the scrollback is capped at 256–999,999 lines. VTE keeps older lines in unnamed temporary files, encrypted when it is built with GnuTLS.
 - **Secure Clear** (`Ctrl+Shift+L`) — on-demand wipe of the scrollback buffer, available in the hamburger menu and the right-click context menu.
 
 ### Logging hygiene

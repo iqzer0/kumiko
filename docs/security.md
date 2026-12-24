@@ -102,9 +102,13 @@ Disable this only if you need to attach GDB or generate core dumps for debugging
 - GSetting: `core-dump-protection` (boolean)
 - Default: **on**
 
-### In-memory-only scrollback
+### Capped scrollback
 
-The **unlimited** scrollback option from upstream Tilix was removed. Scrollback is capped at 256 to 999,999 lines, and VTE keeps the buffer entirely in RAM — it is never written to disk. Combined with core-dump protection, that makes the scrollback buffer resistant to ordinary disk-forensics attacks and to crash-dump exfiltration.
+The **unlimited** scrollback option from upstream Tilix was removed. Scrollback is capped at 256 to 999,999 lines, and older lines are discarded.
+
+Scrollback is not kept only in RAM. VTE, the terminal widget underneath, moves lines that have scrolled out of view into temporary files in `$TMPDIR` (normally `/tmp`), whatever the limit. The files have no name, are readable only by your user, and are freed when the terminal closes. VTE compresses them and, when built with GnuTLS, encrypts them with AES-256-GCM under a random key that exists only in Kumiko's memory. `strings /usr/lib/*/libvte-2.91.so.0 | grep +GNUTLS` (or `/usr/lib/` or `/usr/lib64/`, depending on your distribution) shows whether yours was.
+
+If `/tmp` is on disk rather than a tmpfs, that encrypted data reaches the disk, and freed blocks can stay there until they are reused. To keep it off the disk, mount `/tmp` as a tmpfs or start Kumiko with `TMPDIR` pointing at one. Versions up to 2.0.0 documented scrollback as never written to disk; that was wrong.
 
 - GSetting: `scrollback-lines` (int, range 256–999,999)
 - Default: **8192**
@@ -118,7 +122,7 @@ Resets the terminal and wipes the scrollback buffer on demand. Available from th
 - Default shortcut: `Ctrl+Shift+L`
 - GSetting (shortcut): `terminal-reset-and-clear`
 
-The reset is the VTE reset sequence (equivalent to `reset`), followed by an explicit scrollback-buffer clear. No part of the previous buffer is recoverable from userland after Secure Clear; a privileged attacker with kernel-level access is still out of scope.
+The reset is the VTE reset sequence (equivalent to `reset`), followed by an explicit scrollback-buffer clear. The buffer can no longer be read back through the terminal; VTE truncates its temporary files rather than overwriting them, so on a disk-backed `/tmp` encrypted remnants can remain (see [Capped scrollback](#capped-scrollback)); a privileged attacker with kernel-level access is still out of scope.
 
 ## Triggers and custom links — shell injection from terminal output
 
@@ -204,7 +208,7 @@ Being explicit so you don't rely on protections that aren't there:
 - **No kernel-level or hardware-level protection.** A root attacker on the local machine, a hypervisor, or anything with ptrace capability is out of scope.
 - **Kumiko ships unsandboxed (source install).** If sandbox isolation matters for your threat model, wrap it in your preferred containment (bubblewrap, firejail, or a Flatpak you build yourself from a pinned manifest) — sandboxing complements, but does not replace, the protections above.
 - **No remote-audit features.** Kumiko doesn't log what you type, what you see, or what you paste — by design. If you need forensic recording, that's a different category of tool.
-- **Scrollback is user-memory-only, not locked memory.** A privileged process can still read it before Secure Clear runs. Core-dump protection closes the usual leak path but can't defend against an attacker with `ptrace` or kernel access.
+- **Scrollback is not locked memory.** It can be swapped out, VTE keeps older lines in encrypted temporary files, and a privileged process can still read it before Secure Clear runs. Core-dump protection closes the usual leak path but can't defend against an attacker with `ptrace` or kernel access.
 
 ## Reporting security issues
 

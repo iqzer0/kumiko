@@ -35,7 +35,7 @@ Split horizontally, vertically, nest arbitrarily. Drag and drop terminals within
 
 ### Security-conscious by default
 
-Paste from the clipboard with review dialogs, dangerous-command detection, and auto-clear after copy. Clear visual indicators when a session is running as root or over SSH. Core-dump protection, in-memory-only scrollback, and a one-shortcut `Secure Clear` for wiping the scrollback when sensitive data has been displayed.
+Paste from the clipboard with review dialogs, dangerous-command detection, and auto-clear after copy. Clear visual indicators when a session is running as root or over SSH. Core-dump protection, capped scrollback, and a one-shortcut `Secure Clear` for wiping the scrollback when sensitive data has been displayed.
 
 See the [Security features]({{ site.baseurl }}/security/) page for the full list, configuration reference, and an explicit threat model.
 
