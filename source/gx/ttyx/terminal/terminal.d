@@ -786,6 +786,7 @@ private:
             vte.setInputEnabled(!newState);
             if (newState) imgReadOnly.show();
             else imgReadOnly.hide();
+            updateTitleBar();
         }, null, new GVariant(false));
 
         //Silence Action
@@ -1445,11 +1446,9 @@ private:
     }
 
     void updateTitleBar() {
-        bool show = gsSettings.getString(SETTINGS_TERMINAL_TITLE_STYLE_KEY) != SETTINGS_TERMINAL_TITLE_STYLE_VALUE_NONE;
-        if (_isSingleTerminal && !gsSettings.getBoolean(SETTINGS_TERMINAL_TITLE_SHOW_WHEN_SINGLE_KEY)) {
-            show = false;
-        }
-        if (show) {
+        bool hasWarning = lblRootIndicator.getVisible() || lblSSHIndicator.getVisible() || imgReadOnly.getVisible();
+        if (isTitleBarShown(gsSettings.getString(SETTINGS_TERMINAL_TITLE_STYLE_KEY), _isSingleTerminal,
+                gsSettings.getBoolean(SETTINGS_TERMINAL_TITLE_SHOW_WHEN_SINGLE_KEY), hasWarning)) {
             trace("Showing titlebar");
             bTitle.setNoShowAll(false);
             bTitle.showAll();
@@ -3301,6 +3300,8 @@ private:
                 bTitle.getStyleContext().removeClass("kumiko-root-title");
             }
         }
+        // A lone terminal's title bar is hidden unless it has a warning to show
+        updateTitleBar();
     }
 
 // Profile deleted
@@ -3730,6 +3731,7 @@ public:
         // path through the toggle that did not touch imgReadOnly.
         if (s.readOnly) imgReadOnly.show();
         else imgReadOnly.hide();
+        updateTitleBar();
         _synchronizeInputOverride = s.synchronizedInput;
         SimpleAction siAction = cast(SimpleAction) sagTerminalActions.lookupAction(ACTION_SYNC_INPUT_OVERRIDE);
         siAction.setState(new GVariant(_synchronizeInputOverride));
@@ -3970,3 +3972,29 @@ public:
 /* The GtkD original ended with a __gshared extern(C) function pointer
  * (c_vte_pty_child_setup_void) used to pass a raw callback to Spawn.async.
  * giD's spawn bindings take D delegates directly, so it is obsolete. */
+
+/**
+ * Whether a terminal shows its title bar.
+ *
+ * A terminal that is alone in its session repeats the window title, so its
+ * title bar is hidden unless the user asks for it. The root, SSH and
+ * read-only indicators live only in that bar: while one of them is active
+ * (hasWarning) the bar stays.
+ */
+private bool isTitleBarShown(string style, bool isSingle, bool showWhenSingle, bool hasWarning) {
+    if (style == SETTINGS_TERMINAL_TITLE_STYLE_VALUE_NONE) return false;
+    return !isSingle || showWhenSingle || hasWarning;
+}
+
+unittest {
+    enum NORMAL = SETTINGS_TERMINAL_TITLE_STYLE_VALUE_NORMAL;
+    enum NONE = SETTINGS_TERMINAL_TITLE_STYLE_VALUE_NONE;
+    // Alone: hidden, unless asked for or there is something to warn about
+    assert(!isTitleBarShown(NORMAL, true, false, false));
+    assert(isTitleBarShown(NORMAL, true, true, false));
+    assert(isTitleBarShown(NORMAL, true, false, true));
+    // Several terminals: always shown
+    assert(isTitleBarShown(NORMAL, false, false, false));
+    // Style "none" always wins
+    assert(!isTitleBarShown(NONE, false, true, true));
+}

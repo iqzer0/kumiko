@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+- **A single terminal no longer shows a second title bar.** It repeated the window title and took up a row. The bar still appears while the terminal runs as root, is connected over SSH or is read-only, and whenever there is more than one terminal. To always show it, turn on *Show the terminal title even if it's the only terminal* in Preferences → Appearance.
+- **Smaller program file.** Release builds with LDC now leave out code that is never used.
+
 ## [2.0.1] — 2026-12-25
 
 A bug-fix release. Everyone on 2.0.0 or 1.3.0-beta.1 should update, especially on X11.

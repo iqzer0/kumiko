@@ -4,7 +4,7 @@
     "copyright": "Copyright © 2026, iqzer0",
     "authors": ["iqzer0", "gwelr (ttyx_)", "Gerald Nunn and the Tilix contributors"],
     "mainSourceFile": "source/app.d",
-    "dflags-ldc": ["-disable-linker-strip-dead","-link-defaultlib-shared=false"],
+    "dflags-ldc": ["-link-defaultlib-shared=false"],
     "dependencies": {
         "gid:gtk3": "0.9.13",
         "gid:vte2": "0.9.13",
