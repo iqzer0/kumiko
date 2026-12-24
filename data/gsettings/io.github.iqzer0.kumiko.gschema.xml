@@ -760,7 +760,7 @@
     <key name="scrollback-lines" type="i">
       <default>8192</default>
       <summary>Number of lines to keep in scrollback</summary>
-      <description>Number of scrollback lines to keep around. You can scroll back in the terminal by this number of lines; lines that don't fit in the scrollback are discarded. Maximum 999999. Scrollback is kept in memory only and never written to disk.</description>
+      <description>Number of scrollback lines to keep around. You can scroll back in the terminal by this number of lines; lines that don't fit in the scrollback are discarded. Maximum 999999. VTE keeps older lines in unnamed temporary files, encrypted when VTE is built with GnuTLS.</description>
     </key>
     <key name="scroll-on-keystroke" type="b">
       <default>true</default>

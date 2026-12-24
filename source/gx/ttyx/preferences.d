@@ -263,7 +263,8 @@ enum SETTINGS_PROFILE_SCROLLBACK_LINES_MIN = 256;
 
 /**
  * Clamp scrollback lines to the valid range. Prevents unlimited (-1)
- * scrollback which causes VTE to write history to disk.
+ * scrollback, which would let VTE's temporary files grow without bound. A limit
+ * does not keep history out of those files; see docs/security.md.
  */
 int clampScrollbackLines(int value) {
     import std.algorithm : clamp;
@@ -639,7 +640,7 @@ unittest {
 unittest {
     // Unlimited (-1) is never allowed — clamped to minimum
     assert(clampScrollbackLines(-1) == SETTINGS_PROFILE_SCROLLBACK_LINES_MIN);
-    assert(clampScrollbackLines(-1) > 0, "scrollback must always be positive to prevent VTE disk writes");
+    assert(clampScrollbackLines(-1) > 0, "scrollback must always be bounded");
 }
 
 // -- Core dump protection --

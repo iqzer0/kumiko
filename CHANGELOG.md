@@ -1,14 +1,21 @@
 # Changelog
 
-All notable changes to **ttyx_** are documented in this file.
+All notable changes to **Kumiko** (ttyx_ before 2.0.0) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-25
+
+A bug-fix release. Everyone on 2.0.0 or 1.3.0-beta.1 should update, especially on X11.
+
 ### Fixed
 - **Constant redrawing made the X server use gigabytes of memory.** giD takes a reference to the cairo context of every `draw` signal and only returns it when the D garbage collector runs. That reference keeps the frame's paint buffer alive, which on X11 is a pixmap inside the Xorg process of about 7 MB for a full HD window. The collector sees only a tiny wrapper, so it rarely ran; a program that redraws continuously piled up 1.8 GB in 20 seconds in testing. Draw handlers and temporary surfaces now release their references immediately, and usage stays flat.
 - **A background image could abort Kumiko.** giD treats the results of `cairo_get_source()` and `cairo_get_target()` as owned although cairo only lends them, so the collector dropped references that were never taken (`cairo_pattern_destroy: Assertion ... failed`). Those calls now go to cairo directly.
+
+### Security
+- **Correction: scrollback is not kept only in RAM.** The documentation, the README and the settings schema said scrollback is never written to disk. VTE in fact keeps lines that scroll out of view in unnamed temporary files in `$TMPDIR` (normally `/tmp`), with any scrollback limit; it encrypts them when built with GnuTLS. Nothing about this changed in 2.0.1, only the description. See the Security page for how to keep that data off the disk.
 
 ## [2.0.0] — 2026-10-22
 
