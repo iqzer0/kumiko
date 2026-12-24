@@ -67,7 +67,7 @@ Kumiko Release Process
     gh run download -R iqzer0/kumiko <run-id> -n kumiko-packages
     git -C ~/path/to/kumiko archive --format=tar.gz --prefix=kumiko-X.Y.Z/ -o "$PWD/kumiko-X.Y.Z.tar.gz" vX.Y.Z
     rm SHA256SUMS && sha256sum -- *.deb *.rpm *.tar.gz > SHA256SUMS
-    gpg --clearsign SHA256SUMS
+    gpg --local-user DF30C164B2B5EF8C63A87838FDAA09DF4F01409F --clearsign SHA256SUMS
     ```
 
 ## Publish
@@ -88,7 +88,10 @@ Kumiko Release Process
     repositories** in [kumiko-packages](https://github.com/iqzer0/kumiko-packages/actions)
     (Actions → Run workflow), or wait — it runs every 6 hours. It only
     picks up releases whose `SHA256SUMS.asc` verifies against
-    `maintainers.asc` there. Check the site lists the new version:
+    `maintainers.asc` there. GitHub disables the
+    schedule after 60 days without activity in that repository; if so,
+    `gh workflow enable publish.yml -R iqzer0/kumiko-packages` first.
+    Check the site lists the new version:
     ```
     curl -fsSL https://iqzer0.github.io/kumiko-packages/apt/dists/stable/main/binary-amd64/Packages | grep ^Version
     ```
