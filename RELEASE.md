@@ -132,17 +132,23 @@ from the AUR, or build from source — see the Install page (`docs/install.md`).
 
 ## Notes
 
-- Kumiko release tags and checksums are signed with the maintainer key
-  `7885 F712 AEDF 0761 D231  DB0E 0E06 0BBC C4AE 5E8C` (ed25519, expires 2028-10-21). Before
-  it expires, extend it and publish the updated public key:
-  `gpg --quick-set-expire 7885F712AEDF0761D231DB0E0E060BBCC4AE5E8C 2y`, then
-  `gpg --armor --export 7885F712AEDF0761D231DB0E0E060BBCC4AE5E8C` into
-  kumiko-packages' `maintainers.asc` and `gh gpg-key add`. Every release
-  tag is signed with this key: the ttyx_-era tags (v1.0.2 to v1.3.0-beta.1)
-  were re-signed with it on 2026-10-22, after a history rewrite. The
-  checksum files attached to those older releases keep their original
-  signatures: `A63B62EC0FB924FC` (also on the iqzer0 GitHub account) for
-  v1.2.0 and v1.3.0-beta.1, `2CAAD12074F3C056` up to v1.2.0-beta.1.
+- From 2.0.1 on, Kumiko release tags and checksums are signed with the
+  maintainer key `DF30 C164 B2B5 EF8C 63A8  7838 FDAA 09DF 4F01 409F`
+  (ed25519, expires 2028-12-23). Before it expires, extend it and publish
+  the updated public key:
+  `gpg --quick-set-expire DF30C164B2B5EF8C63A87838FDAA09DF4F01409F 2y`, then
+  `gpg --armor --export` both maintainer keys into kumiko-packages'
+  `maintainers.asc` and `gh gpg-key add` the extended one.
+- Up to 2.0.0 the maintainer key was
+  `7885 F712 AEDF 0761 D231  DB0E 0E06 0BBC C4AE 5E8C`. It is no
+  longer used for signing, but it was not exposed. Keep it in
+  `maintainers.asc` and on the iqzer0 GitHub account: 2.0.0 is verified
+  against it, and the repositories drop any release they cannot verify. The
+  ttyx_-era tags (v1.0.2 to v1.3.0-beta.1) were re-signed with it on
+  2026-10-22, after a history rewrite. The checksum files attached to those
+  older releases keep their original signatures: `A63B62EC0FB924FC` (also on
+  the iqzer0 GitHub account) for v1.2.0 and v1.3.0-beta.1,
+  `2CAAD12074F3C056` up to v1.2.0-beta.1.
 - The package repositories are signed by a separate key,
   `D5D9 7A22 F23B 9986 B0FC  F84E ED24 5861 5AA0 8E7B`, stored only as the
   `REPO_SIGNING_KEY` secret in kumiko-packages and in the maintainer's
