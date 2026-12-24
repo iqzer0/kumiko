@@ -103,7 +103,7 @@ CssProvider addCssProvider(string filename, ProviderPriority priority, string[st
                 StyleContext.addProviderForDisplay(display, provider, priority);
                 return provider;
             } else {
-                warning("Default display is null, no CSS provider added and as a result ttyx_ UI may appear incorrect");
+                warning("Default display is null, no CSS provider added and as a result Kumiko UI may appear incorrect");
                 return null;
             }
         }

@@ -130,7 +130,7 @@ private:
         seSearch.setWidthChars(1);
         seSearch.setMaxWidthChars(30);
         if (!gtkAtLeast(3, 20, 0)) {
-            seSearch.getStyleContext().addClass("ttyx-search-entry");
+            seSearch.getStyleContext().addClass("kumiko-search-entry");
         }
         seSearch.connectSearchChanged(delegate() {
             setTerminalSearchCriteria();
@@ -207,7 +207,7 @@ private:
         frame.setChild(bSearch);
         // GTK4: GtkShadowType is gone; GtkFrame has no shadow, only a label
         // and CSS styling, so ShadowType.None is simply the default.
-        frame.getStyleContext().addClass("ttyx-search-frame");
+        frame.getStyleContext().addClass("kumiko-search-frame");
         setChild(frame);
     }
 

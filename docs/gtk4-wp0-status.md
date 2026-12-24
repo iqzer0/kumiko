@@ -717,7 +717,7 @@ primary instance on the session bus — a GTK4 binary launched without
 The four CSS parser warnings at startup were GTK3-only constructs:
 `-gtk-gradient(radial …)` on the two badge classes is now standard
 `radial-gradient(circle closest-side, …)`, and the `@binding-set` tree-view
-navigation from `ttyx.base320.css` (Left collapses or moves to the parent,
+navigation from `kumiko.base320.css` (Left collapses or moves to the parent,
 Right expands) is `gx.gtk.util.addTreeViewNavigation()` — a
 `ShortcutController` attached to the bookmark, shortcut and close-dialog
 trees. Startup is now silent.
@@ -752,19 +752,19 @@ Three fixes came out of it:
 
 ### Running a development build
 
-The installed GTK3 ttyx owns both the system schema and the system gresource
-(`/usr/share/ttyx/resources/ttyx.gresource`), and is the primary instance on
+An installed GTK3 Kumiko owns both the system schema and the system gresource
+(`/usr/share/kumiko/resources/kumiko.gresource`), and is the primary instance on
 the session bus while it runs. A development run therefore compiles its own
 copies and puts them first:
 
 ```bash
 dub build --compiler=ldc2
 glib-compile-schemas --targetdir=build/schemas data/gsettings
-mkdir -p build/share/ttyx/resources
+mkdir -p build/share/kumiko/resources
 glib-compile-resources --sourcedir=data/resources \
-    --target=build/share/ttyx/resources/ttyx.gresource data/resources/ttyx.gresource.xml
+    --target=build/share/kumiko/resources/kumiko.gresource data/resources/kumiko.gresource.xml
 XDG_DATA_DIRS=$PWD/build/share:/usr/local/share:/usr/share \
-GSETTINGS_SCHEMA_DIR=$PWD/build/schemas ./ttyx --new-process
+GSETTINGS_SCHEMA_DIR=$PWD/build/schemas ./kumiko --new-process
 ```
 
 ## WP4-bg resolved: the background image is CSS, and VTE has to get out of the way
@@ -772,7 +772,7 @@ GSETTINGS_SCHEMA_DIR=$PWD/build/schemas ./ttyx --new-process
 The GTK3 build painted the image in `Session.onDraw`: a cairo surface, cached
 per window, re-rendered on resize, with the children composited over it via
 `propagateDraw`. None of that exists in GTK4. The image is now a **CSS
-background** on the same `.ttyx-background` node, installed once display-wide
+background** on the same `.kumiko-background` node, installed once display-wide
 by `Tilix.loadBackgroundImage()`, and the four layout modes map onto standard
 CSS:
 
@@ -821,7 +821,7 @@ Limiting it to the image case is deliberate: with no image there is nothing to
 reveal, and leaving VTE's painting alone keeps the default path byte-for-byte
 as it was (re-measured: `srgb(34,34,34)`, unchanged). The consequence is that
 **a transparent terminal with no image still renders opaque under GTK4** —
-that needs the toplevel itself to be transparent, since `.ttyx-background`
+that needs the toplevel itself to be transparent, since `.kumiko-background`
 paints an opaque `@theme_bg_color`, and it is now tracked as its own item
 rather than folded in here.
 

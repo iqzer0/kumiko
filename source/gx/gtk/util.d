@@ -89,11 +89,22 @@ void activateWindow(Window window) {
 }
 
 /**
- * Returns true if running under Wayland, right now
- * it just uses a simple environment variable check to detect it.
+ * Returns true if not running on the X11 backend: Wayland in practice.
+ *
+ * Asks GDK rather than the environment. XDG_SESSION_TYPE is unset under
+ * compositors started from a TTY (sway, Hyprland), and believing X11 there
+ * sends X11 calls to a Wayland display. Without a realized window, the
+ * default display decides; the environment is only a last resort before GDK
+ * has opened one.
  */
 bool isWayland(Window window) {
     if (window is null || window.getSurface() is null) {
+        import gdk.display : GdkDisplayWrap = Display;
+        GdkDisplayWrap display = GdkDisplayWrap.getDefault();
+        if (display !is null) {
+            scope dinstance = new TypeInstance(display._cPtr, No.Take);
+            return !typeCheckInstanceIsA(dinstance, gdk_x11_display_get_type());
+        }
         return (environment.get("XDG_SESSION_TYPE","x11") == "wayland" && environment.get("GDK_BACKEND")!="x11");
     }
 
@@ -452,6 +463,7 @@ private:
 // giD does not bind the GDK X11 backend; resolves at link time from libgdk-3
 // (same pattern as gx.gtk.x11).
 extern(C) GType gdk_x11_surface_get_type();
+extern(C) GType gdk_x11_display_get_type();
 
 /**
  * True when the running GTK is at least major.minor.micro.
@@ -473,7 +485,7 @@ public bool gtkAtLeast(uint major, uint minor, uint micro = 0) {
 /**
  * Left collapses the cursor row or, if it is already collapsed, moves the
  * cursor to its parent; Right expands it. This is the tree-view navigation
- * ttyx.base320.css installed for every TreeView with a GTK3 @binding-set.
+ * kumiko.base320.css installed for every TreeView with a GTK3 @binding-set.
  * GTK4 has no CSS key bindings, so it is a ShortcutController per view that
  * drives the TreeView directly (the action signals the binding fired are
  * still there, but a Shortcut carries one action and Left needed two).

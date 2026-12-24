@@ -143,7 +143,7 @@ private:
             // global "time of the event being handled" any more). GtkUriLauncher
             // is the replacement and needs no timestamp.
             UriLauncher launcher = new UriLauncher(
-                "https://github.com/iqzer0/ttyx_/blob/master/docs/manual/title.md");
+                "https://github.com/iqzer0/kumiko/blob/master/docs/manual/title.md");
             launcher.launch(null, null, null);
         });
         sagVariables.insert(saHelp);

@@ -293,9 +293,9 @@ private:
         nb.setShowTabs(false);
         nb.setShowBorder(false);
         if (useTabs) {
-            nb.getStyleContext().addClass("ttyx-background");
+            nb.getStyleContext().addClass("kumiko-background");
             nb.setScrollable(true);
-            nb.setGroupName("ttyx");
+            nb.setGroupName("kumiko");
             nb.connectCreateWindow(&onCreateWindow);
             // GTK4: can-focus now covers the whole subtree (it would make every
             // terminal unfocusable); focusable is the per-widget property.
@@ -371,13 +371,13 @@ private:
         hb = createHeaderBar();
 
         if (isQuake() || isCSDDisabled()) {
-            hb.getStyleContext().addClass("ttyx-embedded-headerbar");
+            hb.getStyleContext().addClass("kumiko-embedded-headerbar");
             Box box = new Box(Orientation.Vertical, 0);
             box.append(hb);
             if (overlay !is null) box.append(overlay);
             else box.append(nb);
             if (isQuake()) {
-                box.getStyleContext().addClass("ttyx-quake-frame");
+                box.getStyleContext().addClass("kumiko-quake-frame");
             }
             setChild(box);
             hb.setVisible(!hideToolbar());
@@ -461,12 +461,12 @@ private:
         mbSessionActions.setChild(iHamburger);
         mbSessionActions.setPopover(createPopover(mbSessionActions));
 
-        Button btnAddHorizontal = Button.newFromIconName("ttyx-add-horizontal-symbolic");
+        Button btnAddHorizontal = Button.newFromIconName("kumiko-add-horizontal-symbolic");
         btnAddHorizontal.setDetailedActionName(getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_ADD_RIGHT));
         btnAddHorizontal.setFocusOnClick(false);
         btnAddHorizontal.setTooltipText(_("Add terminal right"));
 
-        Button btnAddVertical = Button.newFromIconName("ttyx-add-vertical-symbolic");
+        Button btnAddVertical = Button.newFromIconName("kumiko-add-vertical-symbolic");
         btnAddVertical.setDetailedActionName(getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_ADD_DOWN));
         btnAddVertical.setTooltipText(_("Add terminal down"));
         btnAddVertical.setFocusOnClick(false);
@@ -824,7 +824,7 @@ private:
         GMenu mPrefSection = new GMenu();
         mPrefSection.appendItem(new GMenuItem(_("Preferences"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_PREFERENCES)));
         mPrefSection.appendItem(new GMenuItem(_("Keyboard Shortcuts"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_SHORTCUTS)));
-        mPrefSection.append(_("About ttyx_"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_ABOUT));
+        mPrefSection.append(_("About Kumiko"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_ABOUT));
 
 
         model.appendSection(null, mPrefSection);
@@ -1839,8 +1839,8 @@ public:
         gsSettings.connectChanged(null, delegate(string key, GSettings settings) {
             applyPreference(key);
         });
-        setTitle(_("ttyx_"));
-        setIconName("io.github.gwelr.ttyx");
+        setTitle(_("Kumiko"));
+        setIconName("io.github.iqzer0.kumiko");
         setWindowStyle();
         loadRecentSessionFileList();
         gsSettings.connectChanged(null, delegate(string key, GSettings settings) {
@@ -2213,7 +2213,7 @@ public:
         // so a plain Box does the same job.
         evNotifications = new Box(Orientation.Horizontal, 0);
         evNotifications.append(lblNotifications);
-        evNotifications.getStyleContext().addClass("ttyx-notification-count");
+        evNotifications.getStyleContext().addClass("kumiko-notification-count");
 
         afNotifications = new AspectFrame(0.5, 0.5, 1.0, false);
         // GTK4: GtkShadowType is gone (AspectFrame has no shadow); Bin.add -> setChild.
@@ -2293,7 +2293,7 @@ public:
         append(imgNewOutput);
 
 		button = Button.newFromIconName("window-close-symbolic");
-        button.getStyleContext().addClass("ttyx-small-button");
+        button.getStyleContext().addClass("kumiko-small-button");
 		button.setHasFrame(false);
 		button.setFocusOnClick(false);
         button.setTooltipText(_("Close session"));
