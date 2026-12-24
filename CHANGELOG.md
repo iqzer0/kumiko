@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+- **Constant redrawing made the X server use gigabytes of memory.** giD takes a reference to the cairo context of every `draw` signal and only returns it when the D garbage collector runs. That reference keeps the frame's paint buffer alive, which on X11 is a pixmap inside the Xorg process of about 7 MB for a full HD window. The collector sees only a tiny wrapper, so it rarely ran; a program that redraws continuously piled up 1.8 GB in 20 seconds in testing. Draw handlers and temporary surfaces now release their references immediately, and usage stays flat.
+- **A background image could abort Kumiko.** giD treats the results of `cairo_get_source()` and `cairo_get_target()` as owned although cairo only lends them, so the collector dropped references that were never taken (`cairo_pattern_destroy: Assertion ... failed`). Those calls now go to cairo directly.
+
 ## [2.0.0] — 2026-10-22
 
 The first release as **Kumiko** — inspired by and built on [ttyx_](https://github.com/gwelr/ttyx_/) and [Tilix](https://github.com/gnunn1/tilix/) — and the first with packages and signed repositories for the major distributions.
