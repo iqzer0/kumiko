@@ -21,9 +21,8 @@
  *     background from AppWindow.getBackgroundImage and the temporary child
  *     surface are plain cairo.surface.Surface; ImageSurface.create ->
  *     cairo.global.imageSurfaceCreate, Context.create -> cairo.global.create.
- *     The explicit crChild.destroy()/isChildSurface.destroy() scope(exit) is
- *     dropped — cairo objects are wrapper/GC-managed in giD (gx.gtk.cairo
- *     precedent).
+ *     Contexts and temporary surfaces are released with
+ *     gx.gtk.cairo.releaseCairo, not left to the GC.
  *   - paned.setProperty("position-set", true) -> giD typed property setter
  *     paned.positionSet = true.
  *   - GtkAllocation -> gtk.types.Allocation (alias of the gdk.rectangle
@@ -1197,7 +1196,7 @@ private:
         getStyleContext.addClass("kumiko-background");
 
         // GTK4: no draw signal. The background image that the GTK3 onDraw
-        // painted here is now a CSS background on this .ttyx-background node,
+        // painted here is now a CSS background on this .kumiko-background node,
         // installed display-wide by Tilix.loadBackgroundImage() (WP4-bg).
     }
 

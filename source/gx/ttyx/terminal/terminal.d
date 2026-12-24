@@ -3040,6 +3040,9 @@ private:
         // over the terminal (vteDecor), which is allocated the terminal's size.
         bool drawBadge = isVTEBackgroundDrawEnabled();
         vteDecor.setDrawFunc(delegate(DrawingArea da, Context cr, int width, int height) {
+            // Both painters below share this context, so it is released here
+            // rather than in either of them.
+            scope (exit) releaseCairo(cr);
             if (vte is null) return;
             if (drawBadge) renderer.onDrawBadge(cr, vte);
             renderer.onDrawDragHighlight(cr, vte);

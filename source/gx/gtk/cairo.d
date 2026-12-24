@@ -13,8 +13,9 @@
  *    Operator.Source, Filter.Bilinear, Extend.Repeat, Content.Color).
  *  - gdk<->cairo helpers are free functions in gdk.global (cairoSetSourcePixbuf,
  *    pixbufGetFromSurface).
- *  - cairo objects are GC/wrapper-managed in giD, so the explicit .destroy()
- *    calls are dropped.
+ *  - cairo objects are reference-counted C objects behind GC-managed giD
+ *    wrappers. Waiting for the GC to drop them leaks in practice; release them
+ *    with releaseCairo() (see there).
  *
  * Widget snapshotting (getWidgetImage and the offscreen RenderWindow) moved to
  * gx.gtk.widgetimage during the GTK4 port. It shared nothing with these
@@ -36,6 +37,9 @@ static if (__VERSION__ >= 2075) {
 import std.experimental.logger;
 
 import cairo.context : Context;
+import cairo.c.functions : cairo_get_source, cairo_get_target, cairo_pattern_set_extend,
+    cairo_pattern_set_filter, cairo_surface_create_similar;
+import cairo.c.types : cairo_t;
 import cairo.surface : Surface;
 import cairo.global : create, imageSurfaceCreate, imageSurfaceGetWidth, imageSurfaceGetHeight;
 import cairo.types : Format, Operator, Filter, Extend, Content;
@@ -44,12 +48,66 @@ import gdk.global : cairoSetSourcePixbuf;
 
 import gdkpixbuf.pixbuf : Pixbuf;
 
+import gobject.boxed : Boxed;
+
+import std.typecons : Yes;
+
+/**
+ * Drop a giD cairo wrapper's reference now instead of at the next GC cycle.
+ *
+ * giD wraps the cairo_t it hands to a draw callback with cairo_reference(), and
+ * the wrapper only gives that reference back when the D GC finalizes it. The
+ * cairo_t keeps its target surface alive, and the GC sees a wrapper of a few
+ * dozen bytes, so it has no reason to run. The GTK3 build piled up gigabytes of
+ * window-sized pixmaps in Xorg that way. GTK4 paints widgets through
+ * GtkSnapshot, which leaves DrawingArea draw functions exposed to the same
+ * problem on a smaller scale.
+ *
+ * Every draw function must therefore start with
+ *     scope (exit) releaseCairo(cr);
+ * and temporary contexts and surfaces must be released the same way. The
+ * wrapper must not be used afterwards.
+ *
+ * Not for Context.getTarget() and Context.getSource(): cairo lends those, but
+ * giD 0.9.13 wraps them as owned, so the wrapper drops a reference that was
+ * never taken. Use createSimilarToTarget(), setSourceFilter() and
+ * setSourceExtend() instead of calling them.
+ */
+void releaseCairo(Boxed wrapper) {
+    // Qualified: inside a Widget subclass a bare destroy() is Widget.destroy().
+    if (wrapper !is null) object.destroy(wrapper);
+}
+
+/// A new surface compatible with the context's target. Release it with releaseCairo().
+Surface createSimilarToTarget(Context cr, Content content, int width, int height) {
+    auto ptr = cairo_surface_create_similar(cairo_get_target(cast(cairo_t*) cr._cPtr), content, width, height);
+    return ptr is null ? null : new Surface(cast(void*) ptr, Yes.Take);
+}
+
+unittest {
+    import cairo.c.functions : cairo_surface_get_reference_count;
+    import cairo.c.types : cairo_surface_t;
+
+    // The context holds a reference to its target; releasing the wrapper must
+    // give it back immediately, without a GC cycle.
+    Surface surface = imageSurfaceCreate(Format.Argb32, 4, 4);
+    auto ptr = cast(cairo_surface_t*) surface._cPtr;
+    immutable before = cairo_surface_get_reference_count(ptr);
+    Context cr = create(surface);
+    assert(cairo_surface_get_reference_count(ptr) > before);
+    releaseCairo(cr);
+    assert(cairo_surface_get_reference_count(ptr) == before);
+    releaseCairo(surface);
+    releaseCairo(null);
+}
+
 enum ImageLayoutMode {SCALE, TILE, CENTER, STRETCH};
 
 Surface renderImage(Pixbuf pb, bool alpha = false) {
     Format format = alpha ? Format.Argb32 : Format.Rgb24;
     Surface surface = imageSurfaceCreate(format, pb.getWidth(), pb.getHeight());
     Context cr = create(surface);
+    scope (exit) releaseCairo(cr);
     cairoSetSourcePixbuf(cr, pb, 0, 0);
     cr.setOperator(Operator.Source);
     cr.paint();
@@ -61,6 +119,7 @@ Surface renderImage(Pixbuf pb, bool alpha = false) {
  */
 Surface renderImage(Pixbuf pbSource, int outputWidth, int outputHeight, ImageLayoutMode mode, bool alpha = false, Filter scaleMode = Filter.Bilinear) {
     Surface surface = renderImage(pbSource);
+    scope (exit) releaseCairo(surface);
     return renderImage(surface, outputWidth, outputHeight, mode, alpha, scaleMode);
 }
 
@@ -68,6 +127,7 @@ Surface renderImage(Surface isSource, int outputWidth, int outputHeight, ImageLa
     Format format = alpha ? Format.Argb32 : Format.Rgb24;
     Surface surface = imageSurfaceCreate(format, outputWidth, outputHeight);
     Context cr = create(surface);
+    scope (exit) releaseCairo(cr);
     if (alpha) {
         cr.setOperator(Operator.Source);
     }
@@ -95,12 +155,12 @@ void renderImage(Context cr, Surface isSource, int outputWidth, int outputHeight
             cr.translate(xOffset, yOffset);
             cr.scale(ratio, ratio);
             cr.setSourceSurface(isSource, 0, 0);
-            cr.getSource().setFilter(scaleMode);
+            setSourceFilter(cr, scaleMode);
             cr.paint();
             break;
         case ImageLayoutMode.TILE:
             cr.setSourceSurface(isSource, 0, 0);
-            cr.getSource().setExtend(Extend.Repeat);
+            setSourceExtend(cr, Extend.Repeat);
             cr.paint();
             break;
         case ImageLayoutMode.CENTER:
@@ -115,8 +175,17 @@ void renderImage(Context cr, Surface isSource, int outputWidth, int outputHeight
             double yScale = to!double(outputHeight) / to!double(srcHeight);
             cr.scale(xScale, yScale);
             cr.setSourceSurface(isSource, 0, 0);
-            cr.getSource().setFilter(scaleMode);
+            setSourceFilter(cr, scaleMode);
             cr.paint();
             break;
     }
+}
+
+private:
+void setSourceFilter(Context cr, Filter filter) {
+    cairo_pattern_set_filter(cairo_get_source(cast(cairo_t*) cr._cPtr), filter);
+}
+
+void setSourceExtend(Context cr, Extend extend) {
+    cairo_pattern_set_extend(cairo_get_source(cast(cairo_t*) cr._cPtr), extend);
 }
