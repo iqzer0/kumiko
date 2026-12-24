@@ -68,7 +68,8 @@ gpg --verify SHA256SUMS.asc
 sha256sum --ignore-missing -c SHA256SUMS.asc
 ```
 
-Releases are signed with the maintainer key `7885 F712 AEDF 0761 D231  DB0E 0E06 0BBC C4AE 5E8C`.
+Releases from 2.0.1 on are signed with the maintainer key `DF30 C164 B2B5 EF8C 63A8  7838 FDAA 09DF 4F01 409F`;
+2.0.0 and earlier tags with the previous one, `7885 F712 AEDF 0761 D231  DB0E 0E06 0BBC C4AE 5E8C`.
 The packages pull in GTK 3, VTE and libsecret from your distribution and
 recommend `gsettings-desktop-schemas` and `dconf`.
 
