@@ -3662,6 +3662,14 @@ public:
             gsSettingsChangedHandlerId = 0;
         }
 
+        if (vte !is null) {
+            // GTK4: the VTE lives on until a GC, and its scrollback with it, in
+            // memory and in files under $TMPDIR. Empty it now. (Dropping the
+            // pty here as well would be neater, but setPty(null) crashes in
+            // VTE 0.84.)
+            vte.reset(true, true);
+        }
+
         if (vte !is null && !inDestruction()) {
             //Workaround for #589. GTK4: GtkBin is gone and there is no generic
             //Container.remove; Widget.unparent() is the direct "detach from

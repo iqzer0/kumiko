@@ -112,7 +112,7 @@ import glib.source : Source;
 import glib.variant : GVariant = Variant;
 
 import gobject.c.functions : g_object_new;
-import gobject.global : signalHandlerBlock, signalHandlerUnblock;
+import gobject.global : signalHandlerBlock, signalHandlerDisconnect, signalHandlerUnblock;
 import gobject.object : ObjectWrap;
 import gobject.param_spec : ParamSpec;
 
@@ -245,6 +245,9 @@ private:
 
     // True if window is being destroyed
     bool _destroyed;
+
+    /// Settings listeners, disconnected when the window closes
+    ulong[] settingsHandlers;
 
     string[] recentSessionFiles;
 
@@ -1390,6 +1393,12 @@ private:
     void releaseWindow() {
         if (_destroyed) return;
         _destroyed = true;
+        // The window object outlives its closing until a GC: without this it
+        // keeps reacting to settings, using the actions dropped below.
+        foreach (handler; settingsHandlers) {
+            signalHandlerDisconnect(gsSettings, handler);
+        }
+        settingsHandlers.length = 0;
         foreach (session; getSessions()) {
             if (session !is null) session.finalizeSession();
         }
@@ -1861,14 +1870,14 @@ public:
         this.useTabs = useTabs;
         tilix.addAppWindow(this);
         gsSettings = new GSettings(SETTINGS_ID);
-        gsSettings.connectChanged(null, delegate(string key, GSettings settings) {
+        settingsHandlers ~= gsSettings.connectChanged(null, delegate(string key, GSettings settings) {
             applyPreference(key);
         });
         setTitle(_("Kumiko"));
         setIconName("io.github.iqzer0.kumiko");
         setWindowStyle();
         loadRecentSessionFileList();
-        gsSettings.connectChanged(null, delegate(string key, GSettings settings) {
+        settingsHandlers ~= gsSettings.connectChanged(null, delegate(string key, GSettings settings) {
             if (key == SETTINGS_RECENT_SESSION_FILES_KEY) {
                 loadRecentSessionFileList();
             } else if (key == SETTINGS_APP_TITLE_KEY) {

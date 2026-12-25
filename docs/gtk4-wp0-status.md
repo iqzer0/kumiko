@@ -677,6 +677,12 @@ cannot check, roughly in order of user visibility:
     monitor. `closeSession()` and the window's close-request now call
     `Session.finalizeSession()` directly. Do not rely on `connectDestroy` for
     cleanup that has to happen when something closes.
+  - Same cause, also fixed: Preferences reopened with an empty sidebar, and a
+    closed window kept reacting to settings, which crashed it once its actions
+    were released. Listeners are now disconnected on close.
+  - **Still open:** a closed tab keeps about 1.7 MB and 3 file handles (its pty
+    and two emptied scrollback files) until a GC. `vte.setPty(null)` would free
+    the pty but crashes in VTE 0.84.3.
 
 ### Still open (tracked)
 

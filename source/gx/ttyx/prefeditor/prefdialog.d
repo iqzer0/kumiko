@@ -519,7 +519,7 @@ public:
         updateUI();
         this.connectDestroy(delegate() {
             trace("Preference window is destroyed");
-            pe.onProfileNameChanged.disconnect(&profileNameChanged);
+            releasePages();
             gsSettings = null; // GTK4/giD: no ObjectG.destroy; dropping the reference releases it
             gsSettings = null;
         });
@@ -532,8 +532,26 @@ public:
             foreach(row; rows) {
                 lbSide.remove(row);
             }
+            releasePages();
             return false;
         });
+    }
+
+    /**
+     * Stop the pages following the settings.
+     *
+     * GTK4: called when the dialog closes, since "destroy" only comes with a
+     * later GC and until then the closed dialog would stay bound to them.
+     */
+    void releasePages() {
+        if (pe is null) return;
+        pe.onProfileNameChanged.disconnect(&profileNameChanged);
+        pe.unbind();
+        pe = null;
+        for (Widget w = pages.getFirstChild(); w !is null; w = w.getNextSibling()) {
+            PreferencePage page = cast(PreferencePage) w;
+            if (page !is null) page.release();
+        }
     }
 
     debug(Destructors) {
@@ -809,9 +827,17 @@ public:
 }
 
 /**
+ * A preferences page that follows settings until it is released.
+ */
+interface PreferencePage {
+    /// Unbind the page's settings. Safe to call more than once.
+    void release();
+}
+
+/**
  * Shortcuts preferences page
  */
-class ShortcutPreferences : Box {
+class ShortcutPreferences : Box, PreferencePage {
 
 private:
     GSettings gsShortcuts;
@@ -1222,6 +1248,12 @@ private:
 
 public:
 
+    override void release() {
+        if (bh is null) return;
+        bh.unbind();
+        bh = null;
+    }
+
     this(GSettings gsSettings) {
         super(Orientation.Vertical, 6);
         this.gsSettings = gsSettings;
@@ -1229,8 +1261,7 @@ public:
         gsShortcuts = new GSettings(SETTINGS_KEY_BINDINGS_ID);
         createUI();
         this.connectDestroy(delegate() {
-            bh.unbind();
-            bh = null;
+            release();
             this.gsSettings = null;
             gsShortcuts = null; // GTK4/giD: no ObjectG.destroy; dropping the reference releases it
             gsShortcuts = null;
@@ -1242,7 +1273,7 @@ public:
 /**
  * Appearance preferences page
  */
-class AppearancePreferences: Box {
+class AppearancePreferences: Box, PreferencePage {
     private:
         BindingHelper bh;
         GSettings gsSettings;
@@ -1414,6 +1445,12 @@ class AppearancePreferences: Box {
         }
 
     public:
+        override void release() {
+            if (bh is null) return;
+            bh.unbind();
+            bh = null;
+        }
+
         this(GSettings gsSettings) {
             super(Orientation.Vertical, 6);
             this.gsSettings = gsSettings;
@@ -1421,15 +1458,14 @@ class AppearancePreferences: Box {
             createUI();
 
             connectDestroy(delegate() {
-                bh.unbind();
-                bh = null;
+                release();
 
                 this.gsSettings = null;
             });
         }
 }
 
-class QuakePreferences : Box {
+class QuakePreferences : Box, PreferencePage {
 
 private:
     BindingHelper bh;
@@ -1600,13 +1636,18 @@ private:
 
 public:
 
+    override void release() {
+        if (bh is null) return;
+        bh.unbind();
+        bh = null;
+    }
+
     this(GSettings gsSettings, bool wayland) {
         super(Orientation.Vertical, 6);
         bh = new BindingHelper(gsSettings);
         createUI(wayland);
         connectDestroy(delegate() {
-            bh.unbind();
-            bh = null;
+            release();
         });
     }
 }
@@ -1614,7 +1655,7 @@ public:
 /**
  * Global preferences page *
  */
-class GlobalPreferences : Box {
+class GlobalPreferences : Box, PreferencePage {
 
 private:
 
@@ -1728,13 +1769,18 @@ private:
 
 public:
 
+    override void release() {
+        if (bh is null) return;
+        bh.unbind();
+        bh = null;
+    }
+
     this(GSettings gsSettings) {
         super(Orientation.Vertical, 6);
         bh = new BindingHelper(gsSettings);
         createUI();
         connectDestroy(delegate() {
-            bh.unbind();
-            bh = null;
+            release();
         });
     }
 }
@@ -1742,7 +1788,7 @@ public:
 /**
  * Global preferences page *
  */
-class AdvancedPreferences : Box {
+class AdvancedPreferences : Box, PreferencePage {
 private:
     GSettings gsSettings;
     BindingHelper bh;
@@ -1836,14 +1882,19 @@ private:
 
 public:
 
+    override void release() {
+        if (bh is null) return;
+        bh.unbind();
+        bh = null;
+    }
+
     this(GSettings gsSettings) {
         super(Orientation.Vertical, 6);
         this.gsSettings = gsSettings;
         bh = new BindingHelper(gsSettings);
         createUI();
         connectDestroy(delegate() {
-            bh.unbind();
-            bh = null;
+            release();
         });
     }
 

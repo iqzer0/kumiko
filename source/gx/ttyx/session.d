@@ -66,6 +66,7 @@ import cairo.types : Content, Format, Operator;
 import gio.settings : GSettings = Settings;
 
 import gobject.c.functions : g_object_new;
+import gobject.global : signalHandlerDisconnect;
 import gobject.object : ObjectWrap;
 import gobject.param_spec : ParamSpec;
 import gobject.value : Value;
@@ -218,6 +219,9 @@ private:
     mixin ProcessNotificationHandler;
 
     Terminal[] terminals;
+
+    /// Settings listener, disconnected when the session closes
+    ulong settingsHandler;
     string _name;
     bool _synchronizeInput;
 
@@ -1190,7 +1194,7 @@ private:
     void initSession() {
 
         gsSettings = new GSettings(SETTINGS_ID);
-        gsSettings.connectChanged(null, delegate(string key) {
+        settingsHandler = gsSettings.connectChanged(null, delegate(string key) {
             applyPreference(key);
         });
         getStyleContext.addClass("kumiko-background");
@@ -1505,6 +1509,10 @@ public:
      * left to release. Safe to call more than once.
      */
     void finalizeSession() {
+        if (settingsHandler > 0) {
+            signalHandlerDisconnect(gsSettings, settingsHandler);
+            settingsHandler = 0;
+        }
         // No copy of the array: "destroy" can arrive during a GC, when
         // allocating is not allowed. removeTerminalReferences() shrinks it.
         while (terminals.length > 0) {

@@ -912,9 +912,12 @@ public:
         GC.disable();
         scope(exit) GC.enable();
         preferenceDialog = new PreferenceDialog(getActiveAppWindow());
-        preferenceDialog.connectDestroy(delegate(Widget widget) {
+        // GTK4: not on "destroy", which this very reference would hold back;
+        // the closed dialog was then shown again, with an empty sidebar.
+        preferenceDialog.connectCloseRequest(delegate bool(Window w) {
             trace("Remove preference window reference");
             preferenceDialog = null;
+            return false;
         });
         preferenceDialog.present;
     }
