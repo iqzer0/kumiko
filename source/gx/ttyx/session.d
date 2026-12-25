@@ -1229,14 +1229,7 @@ public:
             // Never use experimental logging in destructors, causes
             // memory exceptions on GC for some reason
 
-            //Clean up terminal references
-            foreach(terminal; terminals) {
-                //trace("Removing terminal reference");
-                removeTerminalReferences(terminal);
-            }
-
-            terminals.length = 0;
-            mruTerminals.length = 0;
+            finalizeSession();
 
             gsSettings = null; // GTK4/giD: no ObjectG.destroy; dropping the reference releases it
             gsSettings = null;
@@ -1499,6 +1492,27 @@ public:
                 return true;
         }
         return false;
+    }
+
+    /**
+     * Release every terminal still in this session, ending its shell.
+     *
+     * GTK4: must be called when the session or its window closes. GTK3
+     * destroyed the widget tree there, which emitted "destroy" on each
+     * terminal; GTK4 only drops references, and the D-side ones delay
+     * "destroy" until some later GC. Until then the shells kept running with
+     * no window. A session emptied by moving its terminals elsewhere has none
+     * left to release. Safe to call more than once.
+     */
+    void finalizeSession() {
+        // No copy of the array: "destroy" can arrive during a GC, when
+        // allocating is not allowed. removeTerminalReferences() shrinks it.
+        while (terminals.length > 0) {
+            Terminal terminal = terminals[$ - 1];
+            removeTerminalReferences(terminal);
+            terminal.finalizeTerminal();
+        }
+        mruTerminals.length = 0;
     }
 
     /**

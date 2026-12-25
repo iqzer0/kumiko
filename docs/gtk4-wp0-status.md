@@ -671,6 +671,12 @@ cannot check, roughly in order of user visibility:
   — accepted by the compiler, unverified in practice
 - session/terminal disposal now follows refcounts (no `gtk_widget_destroy`);
   D-side references delay dispose until they are dropped
+  - **Consequence, fixed 2026-12-25:** `destroy` handlers on sessions and
+    terminals did not run when a tab or window closed, so the shells kept
+    running unseen and exit ended with `OwnerTerminated` from the process
+    monitor. `closeSession()` and the window's close-request now call
+    `Session.finalizeSession()` directly. Do not rely on `connectDestroy` for
+    cleanup that has to happen when something closes.
 
 ### Still open (tracked)
 

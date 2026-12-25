@@ -374,7 +374,8 @@ private:
             preferenceDialog.close();
         }
 
-        foreach (window; appWindows) {
+        // Closing a window removes it from appWindows
+        foreach (window; appWindows.dup) {
             window.closeNoPrompt();
         }
     }

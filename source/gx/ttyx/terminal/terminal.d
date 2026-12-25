@@ -2321,6 +2321,7 @@ private:
     }
 
     void terminalWidgetFocusIn(Widget widget) {
+        if (vte is null) return;
         trace("Terminal gained focus " ~ uuid);
         lblTitle.setSensitive(true);
         bTitle.setStateFlags(StateFlags.Active, false);
@@ -2338,6 +2339,8 @@ private:
     }
 
     void terminalWidgetFocusOut(Widget widget) {
+        // Closing a window moves the focus after finalizeTerminal()
+        if (vte is null) return;
         trace("Terminal lost focus " ~ uuid);
         lblTitle.setSensitive(isTerminalWidgetFocused());
         if (!isTerminalWidgetFocused()) {

@@ -986,8 +986,9 @@ private:
         }
         bool isCurrentSession = (session == getCurrentSession());
         removeSession(session);
-        // GTK4: no gtk_widget_destroy; removeSession() took it out of the
-        // notebook, which drops GTK's reference to it.
+        // GTK4: no gtk_widget_destroy; removeSession() only took it out of the
+        // notebook, so its terminals have to be released here.
+        session.finalizeSession();
         if (!isCurrentSession) {
             updateTitle();
             updateUIState();
@@ -1351,6 +1352,17 @@ private:
     }
 
     bool onWindowClosed(Window window) {
+        bool stayOpen = isCloseBlocked();
+        // GTK4: "destroy" waits for the last D reference, which can be long
+        // after the window is gone, so release everything as it closes.
+        if (!stayOpen) releaseWindow();
+        return stayOpen;
+    }
+
+    /**
+     * Whether closing has to wait for (or was refused by) the user.
+     */
+    bool isCloseBlocked() {
         if (_noPrompt) return false;
         // GTK4: close-request must answer synchronously; the dialogs are not.
         ProcessInformation pi = getProcessInformation();
@@ -1368,7 +1380,19 @@ private:
 
     void onWindowDestroyed(Widget widget) {
         tracef("AppWindow %s destroyed", uuid);
+        releaseWindow();
+    }
+
+    /**
+     * End the window's sessions and drop it from the application. Runs once,
+     * from whichever of close-request and destroy comes first.
+     */
+    void releaseWindow() {
+        if (_destroyed) return;
         _destroyed = true;
+        foreach (session; getSessions()) {
+            if (session !is null) session.finalizeSession();
+        }
         tilix.withdrawNotification(uuid);
         tilix.removeAppWindow(this);
         sessionActions = null; // GTK4/giD: no ObjectG.destroy; dropping the reference releases it
