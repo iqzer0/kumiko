@@ -70,6 +70,8 @@ Enabling this costs almost nothing; turn it on from Preferences if you frequentl
 
 Both indicators are about situational awareness: forgetting you're root, or forgetting you're on a remote host, are both common sources of destructive mistakes. The indicators are intentionally loud — coloured tint on the title bar, plus a label — so the state is hard to miss.
 
+A terminal that is alone in its session hides its title bar by default. The bar appears as soon as one of these indicators is active, and goes away when it ends. With the title style set to "None" the bar never appears, and neither do the indicators.
+
 ### Root indicator
 
 Red tint and an "as root" label appear when any process in the terminal tree is running with effective UID 0.

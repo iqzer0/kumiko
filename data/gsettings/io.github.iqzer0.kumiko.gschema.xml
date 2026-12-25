@@ -218,9 +218,9 @@
       <description>Which style to use for terminal titles, normal, small or none.</description>
     </key>
     <key name="terminal-title-show-when-single" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Show the terminal title even if its the only terminal</summary>
-      <description>When enabled, the terminal title bar will remain visible when only a single terminal exists in the session</description>
+      <description>When enabled, the terminal title bar will remain visible when only a single terminal exists in the session. When disabled, it still appears while the terminal is running as root, connected over SSH or read-only.</description>
     </key>
     <key name="enable-wide-handle" type="b">
       <default>true</default>
