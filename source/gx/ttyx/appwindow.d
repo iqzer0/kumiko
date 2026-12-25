@@ -148,6 +148,8 @@ import gtk.window_group : WindowGroup;
 
 import pango.types : EllipsizeMode;
 
+import gx.gtk.collect;
+import gx.gtk.dispose : disconnectActions, disconnectTree;
 import gx.gtk.actions;
 import gx.gtk.cairo;
 import gx.gtk.widgetimage;
@@ -224,6 +226,8 @@ private:
     WindowGroup group;
 
     SimpleActionGroup sessionActions;
+    /// Stand-ins for the terminal's actions while none has the focus
+    SimpleActionGroup terminalActions;
     MenuButton mbSessionActions;
     SimpleAction saSyncInput;
     SimpleAction saViewSideBar;
@@ -782,7 +786,7 @@ private:
     void createDelegatedTerminalActions(GSettings gsShortcuts) {
         import gx.ttyx.terminal.terminal : Terminal;
 
-        SimpleActionGroup terminalActions = new SimpleActionGroup();
+        terminalActions = new SimpleActionGroup();
 
         foreach (string action; gsShortcuts.listKeys) {
             if (action.startsWith("terminal-")) {
@@ -1404,6 +1408,15 @@ private:
         }
         tilix.withdrawNotification(uuid);
         tilix.removeAppWindow(this);
+        // Break the reference cycles that would keep the window in memory, see
+        // gx.gtk.dispose
+        sb.release();
+        disconnectActions(sessionActions);
+        disconnectActions(terminalActions);
+        disconnectActions(this);
+        disconnectTree(this);
+        if (badgeArea !is null) badgeArea.setDrawFunc(null);
+        collectLater();
         sessionActions = null; // GTK4/giD: no ObjectG.destroy; dropping the reference releases it
         sessionActions = null;
         saSyncInput  = null;

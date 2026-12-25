@@ -686,6 +686,9 @@ cannot check, roughly in order of user visibility:
     `gx.gtk.dispose`, and `collectLater()` then frees it. Anything new that a
     terminal connects to outside its own widgets has to be released there too
     (as the scrollbar's adjustment, the actions and the badge's draw function).
+    Closed windows leaked the same way; `AppWindow.releaseWindow()` does the same
+    for its own actions, sidebar settings and badge. About 0.4 MB per window is
+    left, the same as on GTK3; at most the last closed window object stays alive.
   - The process monitor polls from the main loop now, not from a thread: most
     collections started in that thread, and freed GTK objects from it.
   - Do not `unparent()` a child of a `ScrolledWindow` or `Paned`; they keep a

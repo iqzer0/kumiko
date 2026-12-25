@@ -16,12 +16,7 @@
  */
 module gx.gtk.dispose;
 
-import core.memory : GC;
-
 import gio.c.functions : g_list_model_get_item, g_list_model_get_n_items;
-import gio.simple_action_group : SimpleActionGroup;
-import glib.global : timeoutAdd;
-import glib.types : PRIORITY_DEFAULT;
 import gobject.c.functions : g_object_get_qdata, g_object_unref, g_signal_handler_disconnect, g_signal_handler_is_connected;
 import gobject.c.types : GObject;
 import gobject.object : gidObjectQuark, ObjectWrap;
@@ -38,8 +33,8 @@ void disconnectTree(Widget root) {
     if (root !is null) disconnectTree(cast(GtkWidget*) root._cPtr);
 }
 
-/// Disconnect every D delegate from the actions of a group.
-void disconnectActions(SimpleActionGroup group) {
+/// Disconnect every D delegate from the actions of a group or a window.
+void disconnectActions(T)(T group) {
     if (group is null) return;
     foreach (name; group.listActions()) {
         disconnectAll(cast(ObjectWrap) group.lookupAction(name));
@@ -56,28 +51,7 @@ void disconnectAll(ObjectWrap object) {
     object.signalClosures = null;
 }
 
-/**
- * Collect garbage shortly, once for everything closed in the meantime.
- *
- * Kumiko allocates so little that a collection may not come for hours, and a
- * closed terminal keeps its pty and its scrollback files open until then. It
- * takes a few milliseconds.
- */
-void collectLater() {
-    if (collectPending) return;
-    collectPending = true;
-    timeoutAdd(PRIORITY_DEFAULT, 500, delegate bool() {
-        collectPending = false;
-        GC.collect();
-        // For what was referenced by a GObject that the first one released
-        GC.collect();
-        return false;
-    });
-}
-
 private:
-
-bool collectPending = false;
 
 void disconnectTree(GtkWidget* widget) {
     disconnectAll(wrapperOf(widget));

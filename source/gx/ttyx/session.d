@@ -85,7 +85,7 @@ import gtk.types : Align, Allocation, Orientation, ResponseType;
 import gtk.widget : Widget;
 import gtk.window : Window;
 
-import gx.gtk.dispose : collectLater;
+import gx.gtk.collect;
 import gx.gtk.cairo;
 import gx.gtk.dialog;
 import gx.gtk.threads;

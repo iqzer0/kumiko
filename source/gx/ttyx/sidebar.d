@@ -95,6 +95,7 @@ import pango.types : EllipsizeMode;
 
 import gx.gtk.cairo;
 import gx.gtk.widgetimage;
+import gx.gtk.dispose : disconnectAll;
 import gx.gtk.util;
 
 import gx.i18n.l10n;
@@ -331,6 +332,11 @@ private:
     }
 
 public:
+    /// Let go of everything outside the widget tree when the window closes.
+    void release() {
+        disconnectAll(gsSettings);
+    }
+
     this() {
         super();
 
