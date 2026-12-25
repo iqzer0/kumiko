@@ -1418,7 +1418,6 @@ private:
         if (badgeArea !is null) badgeArea.setDrawFunc(null);
         collectLater();
         sessionActions = null; // GTK4/giD: no ObjectG.destroy; dropping the reference releases it
-        sessionActions = null;
         saSyncInput  = null;
         saViewSideBar = null;
         saSessionAddRight = null;
