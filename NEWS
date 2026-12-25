@@ -1,3 +1,18 @@
+Version 2.0.2
+~~~~~~~~~~~~~
+Released: 2026-12-25
+
+Features:
+ * A terminal that is alone in its window no longer shows a second title bar.
+   It still appears for root, SSH and read-only terminals, and a setting in
+   Preferences, Appearance always shows it
+ * The program file is smaller
+
+Bugfixes:
+ * Closed windows give their memory back soon after closing
+ * The check for running programs no longer runs in a thread of its own, where
+   it could release parts of the user interface unsafely
+
 Version 2.0.1
 ~~~~~~~~~~~~~
 Released: 2026-12-25

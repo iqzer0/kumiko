@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tilix\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 03:11+0500\n"
+"POT-Creation-Date: 2026-12-25 15:36+0500\n"
 "PO-Revision-Date: 2025-04-20 22:01+0000\n"
 "Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/tilix/translations/"
@@ -20,7 +20,7 @@ msgstr ""
 
 #: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:4
 #: data/pkg/desktop/io.github.iqzer0.kumiko.desktop.in:3
-#: source/gx/ttyx/application.d:371 source/gx/ttyx/appwindow.d:1797
+#: source/gx/ttyx/application.d:371 source/gx/ttyx/appwindow.d:1800
 msgid "Kumiko"
 msgstr ""
 
@@ -98,46 +98,69 @@ msgid "Supports notifications when processes are completed out of view"
 msgstr "செயல்முறைகள் பார்வைக்கு வெளியே இருக்கும்போது அறிவிப்புகளை ஆதரிக்கிறது"
 
 #: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:46
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:76
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:105
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:134
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:185
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:204
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:242
-msgid "Bugfixes"
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:77
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:112
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:138
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:181
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:212
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:244
+msgid "Features"
 msgstr ""
 
 #: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:48
+msgid ""
+"A terminal that is alone in its window no longer shows a second title bar. "
+"It still appears for root, SSH and read-only terminals, and a setting in "
+"Preferences, Appearance always shows it"
+msgstr ""
+
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:51
+msgid "The program file is smaller"
+msgstr ""
+
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:53
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:63
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:93
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:122
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:151
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:202
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:221
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:259
+msgid "Bugfixes"
+msgstr ""
+
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:55
+msgid "Closed windows give their memory back soon after closing"
+msgstr ""
+
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:56
+msgid ""
+"The check for running programs no longer runs in a thread of its own, where "
+"it could release parts of the user interface unsafely"
+msgstr ""
+
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:65
 msgid ""
 "Constant redrawing no longer makes the X server use gigabytes of memory: the "
 "buffer of every drawn frame was kept until the garbage collector ran"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:50
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:67
 msgid "Kumiko no longer aborts when a background image is set"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:52
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:69
 msgid "Notes"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:53
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:70
 msgid ""
 "Security: the documentation wrongly said scrollback is never written to "
 "disk. VTE keeps older lines in unnamed temporary files, encrypted when it is "
 "built with GnuTLS. The Security page explains how to keep them off the disk"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:60
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:95
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:121
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:164
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:195
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:227
-msgid "Features"
-msgstr ""
-
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:62
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:79
 msgid ""
 "ttyx_ is now Kumiko: new name, command (kumiko), app ID "
 "(io.github.iqzer0.kumiko) and repository. Settings, sessions and saved "
@@ -145,80 +168,80 @@ msgid ""
 "passwords"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:65
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:82
 msgid ""
 "Packages for the major distributions: .deb for Ubuntu and Debian, .rpm for "
 "Fedora and openSUSE, and AUR packages for Arch, each installed and launched "
 "on a clean image of every supported release before it ships"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:68
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:85
 msgid ""
 "Signed package repositories (kumiko-packages, see the install guide) keep "
 "Kumiko updated with apt, dnf and zypper"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:70
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:87
 msgid ""
 "The paste review appears only when a paste could run something: programs "
 "with bracketed paste (zsh, bash 5.1+, fish) and single lines with a trailing "
 "newline paste straight in"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:72
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:89
 msgid ""
 "New profile option \"Mouse wheel sends arrow keys in full-screen programs\", "
 "off by default, so a tab left on the alternate screen no longer types ^[OA "
 "into commands"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:74
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:91
 msgid "A new icon: a square kumiko panel in the asanoha (hemp-leaf) pattern"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:78
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:95
 msgid ""
 "Kumiko starts on systems without gsettings-desktop-schemas (minimal "
 "installs, some non-GNOME desktops) instead of aborting"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:80
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:97
 msgid "kumiko --version works without a display"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:81
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:98
 msgid ""
 "Wayland is detected reliably under compositors started from a TTY, such as "
 "sway and Hyprland"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:82
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:99
 msgid ""
 "Passwords saved by Tilix were listed but could not be used; they work now, "
 "as do ttyx_ ones"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:84
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:101
 msgid ""
 "Test code was linked into the application and initialised GTK before startup"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:86
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:112
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:151
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:212
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:248
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:103
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:129
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:168
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:229
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:265
 msgid "Miscellaneous"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:88
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:105
 msgid ""
 "Continuous integration builds, tests and launches Kumiko under X11 and "
 "Wayland on Ubuntu 22.04/24.04/26.04, Debian 12/13/testing, Fedora, Arch "
 "Linux and openSUSE Tumbleweed/Leap"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:97
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:114
 msgid ""
 "The application is now built on the actively-maintained giD bindings "
 "(gid:gtk3 / gid:vte2) instead of the unmaintained GtkD, completing ROADMAP "
@@ -226,7 +249,7 @@ msgid ""
 "validation period exists to prove exactly that"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:100
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:117
 msgid ""
 "The unsafe-paste alert (dangerous-command patterns in pasted text) now ships "
 "default-off — it interrupted legitimate admin pastes more than it protected; "
@@ -235,106 +258,106 @@ msgid ""
 "review remain enabled by default"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:107
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:124
 msgid ""
 "Remote 'ttyx -a <action>' invocations executed their action but hung instead "
 "of exiting immediately"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:109
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:126
 msgid ""
 "Release builds with plain ldc2 failed on a DMD-only -inline flag; this also "
 "kept CI red since the build swap"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:114
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:131
 msgid "Dub is now the single build system; Meson is retired"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:115
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:132
 msgid ""
 "Flatpak packaging dropped — building from source is the supported "
 "distribution channel"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:123
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:140
 msgid ""
 "OSC 11 dynamic background color — apps like neovim and theme-switching "
 "scripts can now change the terminal background at runtime via the OSC 11 "
 "escape sequence; reset with OSC 111"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:125
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:142
 msgid ""
 "enable-wide-handle defaults to true so the splitter between split terminals "
 "is easier to see and grab on dark themes and HiDPI displays"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:127
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:144
 msgid "Auto-equalize panes on split and close, sway-style"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:128
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:145
 msgid ""
 "A published documentation site covering install, the manual, security "
 "reference, migration guide and changelog (linked from the project homepage; "
 "a bare URL here trips AppStream's description-has-plaintext-url validation)"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:131
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:148
 msgid ""
 "Sensitive values redaction: passwords, tokens and proxy credentials are "
 "stripped from trace logs, command-line argv and hyperlink click events "
 "before reaching any log sink"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:136
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:153
 msgid ""
 "Maximized terminal now correctly restores when loading a saved session; "
 "fixes a long-standing bug pre-existing since the upstream Tilix 2017 "
 "implementation"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:138
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:155
 msgid ""
 "Trigger templates: $0 now correctly substitutes the whole match (was shifted "
 "by one due to a size_t underflow); user templates relying on the bugged "
 "behaviour need indices shifted up by one"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:141
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:158
 msgid ""
 "Triggers with an unrecognised action name are now skipped with a warning "
 "instead of silently rewritten to UpdateState"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:143
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:160
 msgid ""
 "Paste hardening: strip OSC, DCS, APC and PM escape sequences from clipboard "
 "content before paste"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:145
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:162
 msgid "Robust /proc/[pid]/stat parser with bounds validation"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:146
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:163
 msgid ""
 "Password manager delete now correctly reports keyring failures and handles "
 "legacy Tilix-schema entries"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:148
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:165
 msgid ""
 "Proxy URL builder: percent-encode userinfo and drop the redundant leading @; "
 "HTTPS proxy now receives credentials when configured"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:153
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:170
 msgid "First beta of the 1.2.0 release; validation period before GA"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:154
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:171
 msgid ""
 "Internal refactors using D SumType for compile-time exhaustiveness: "
 "TerminalRegex (BuiltinRegex/CustomRegex), SyncInputEvent, and a typed "
@@ -342,214 +365,214 @@ msgid ""
 "serialisation"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:157
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:174
 msgid ""
 "CI: install LDC from the upstream tarball; build GtkD from source on Debian "
 "Testing where the apt package was removed"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:166
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:183
 msgid ""
 "Security: restored sessions now ask for confirmation before running an "
 "embedded per-terminal command, instead of executing it silently on load"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:168
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:185
 msgid ""
 "Security: custom-link and trigger commands shell-quote all substituted match "
 "tokens and terminal variables, closing a shell-injection hole in values "
 "drawn from terminal output or remote-settable OSC variables"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:171
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:188
 msgid ""
 "Security: paste sanitization is now applied on every paste path; the default "
 "path previously fell through to pasting the raw clipboard text"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:173
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:190
 msgid ""
 "Security: bracketed-paste escape stripping loops to a fixed point so split "
 "or overlapping markers cannot reassemble after removal"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:175
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:192
 msgid ""
 "Security: carriage return now counts as a command submitter in the paste "
 "safety checks, matching newline handling"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:177
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:194
 msgid ""
 "Security: OSC 8 hyperlinks are restricted to an allow-listed set of URI "
 "schemes before being handed to the desktop URI handler"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:179
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:196
 msgid ""
 "Security: trigger regex matching input is bounded as defense-in-depth "
 "against catastrophic-backtracking UI hangs on adversarial output"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:181
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:198
 msgid ""
 "Security: spawn-failure logs redact proxy credentials; log redaction covers "
 "more sensitive key names and strips URL userinfo from all values"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:183
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:200
 msgid "Security: retrieved keyring passwords are kept in non-pageable memory"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:187
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:204
 msgid "Crash reading the host shell from a malformed passwd entry (Flatpak)"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:188
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:205
 msgid "Crash loading a session file with a corrupt paned orientation value"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:189
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:206
 msgid "Crash reading a child process name from a malformed /proc stat entry"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:197
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:214
 msgid ""
 "Automatic config migration from Tilix — on first run, ~/.config/tilix/ is "
 "copied to ~/.config/ttyx/ with the original kept as backup"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:199
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:216
 msgid ""
 "Password manager reads legacy com.gexperts.tilix.Password schema for "
 "backwards compatibility; new passwords are saved under the ttyx schema"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:201
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:218
 msgid ""
 "TTYX_ID environment variable set in shells alongside TILIX_ID for backwards "
 "compatibility with existing shell integrations"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:206
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:223
 msgid ""
 "Color scheme loader no longer shows duplicates; user config now wins over "
 "system defaults when a scheme filename exists in both"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:208
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:225
 msgid ""
 "Post-install script writes a minimal index.theme at the install prefix so "
 "gtk-update-icon-cache can generate a valid icon cache"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:210
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:227
 msgid "AppStream metadata no longer includes stale Tilix release entries"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:214
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:231
 msgid ""
 "Rename user-visible Tilix references: Nautilus menu, shortcuts window, "
 "GSettings descriptions, icon filenames, log and temp paths"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:216
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:233
 msgid ""
 "Rewrite man page under ttyx_ identity; drop 30 stale translations that "
 "referenced Tilix-branded msgids"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:218
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:235
 msgid ""
 "Release process simplified: drop hand-assembled binary tarball, ship only "
 "Flatpak bundle with signed checksums"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:220
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:237
 msgid "Add Troubleshooting section to README (stale icon cache, Wayland Quake)"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:221
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:238
 msgid "Add ROADMAP.md documenting vision and phase plan"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:229
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:246
 msgid "Security: enforce in-memory-only scrollback, capped at 256-999999 lines"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:230
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:247
 msgid "Security: core dump protection via prctl PR_SET_DUMPABLE"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:231
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:248
 msgid "Security: Secure Clear action (Ctrl+Shift+L) to wipe scrollback buffer"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:232
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:249
 msgid ""
 "Security: SSH session detection indicator for ssh, scp, sftp, mosh, sshfs"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:233
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:250
 msgid "Security: clipboard auto-clear after configurable timeout"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:234
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:251
 msgid "Security: strip bracketed paste escape sequences to prevent injection"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:235
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:252
 msgid "Security: multi-line paste review dialog before execution"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:236
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:253
 msgid ""
 "Security: expanded dangerous command detection (sudo, rm -rf, curl|bash, "
 "etc.)"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:237
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:254
 msgid "Security: per-paste unsafe warning (no longer permanently dismissed)"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:238
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:255
 msgid ""
 "Security: all options consolidated in Advanced preferences with descriptions"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:239
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:256
 msgid "Flatpak packaging with GNOME 48 SDK and bundled LDC compiler"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:240
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:257
 msgid "ProcessMonitor optimization: idle CPU reduced from 1.4% to 0.1%"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:244
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:261
 msgid "Fix GC crash when opening preferences on GLib 2.84+"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:245
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:262
 msgid "Fix SSH and root indicators not clearing when process exits"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:246
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:263
 msgid "Fix color scheme test when schemes not installed in XDG paths"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:250
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:267
 msgid "Major terminal.d decomposition into extracted components"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:251
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:268
 msgid "Replace applyPreference switch with PreferenceRegistry pattern"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:252
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:269
 msgid "119 unit tests covering security, clipboard, rendering, and monitoring"
 msgstr ""
 
-#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:253
+#: data/metainfo/io.github.iqzer0.kumiko.appdata.xml.rel.in:270
 msgid "CI: add xvfb support for GTK integration tests"
 msgstr ""
 
@@ -599,7 +622,7 @@ msgid "shell;prompt;command;commandline;cmd;terminal;tiling;"
 msgstr "செல்; வரியில்; கட்டளை; கட்டளைவரி; கட்வ;"
 
 #: data/pkg/desktop/io.github.iqzer0.kumiko.desktop.in:16
-#: source/gx/ttyx/appwindow.d:762 source/gx/ttyx/prefeditor/prefdialog.d:1654
+#: source/gx/ttyx/appwindow.d:763 source/gx/ttyx/prefeditor/prefdialog.d:1654
 msgid "New Window"
 msgstr "புதிய சாளரம்"
 
@@ -609,7 +632,7 @@ msgid "New Session"
 msgstr "புதிய அமர்வு"
 
 #: data/pkg/desktop/io.github.iqzer0.kumiko.desktop.in:24
-#: source/gx/ttyx/appwindow.d:779 source/gx/ttyx/prefeditor/prefdialog.d:334
+#: source/gx/ttyx/appwindow.d:780 source/gx/ttyx/prefeditor/prefdialog.d:334
 #: source/gx/ttyx/prefeditor/prefdialog.d:486
 msgid "Preferences"
 msgstr "விருப்பத்தேர்வுகள்"
@@ -1358,95 +1381,95 @@ msgstr "உள்ளமைவு சிக்கல் கண்டறியப�
 msgid "Do not show this message again"
 msgstr "இந்த செய்தியை மீண்டும் காட்ட வேண்டாம்"
 
-#: source/gx/ttyx/appwindow.d:386
+#: source/gx/ttyx/appwindow.d:387
 msgid "Create a new session"
 msgstr "புதிய அமர்வை உருவாக்கவும்"
 
-#: source/gx/ttyx/appwindow.d:400
+#: source/gx/ttyx/appwindow.d:401
 msgid "View session sidebar"
 msgstr "அமர்வு பக்கப்பட்டியைக் காண்க"
 
-#: source/gx/ttyx/appwindow.d:434
+#: source/gx/ttyx/appwindow.d:435
 msgid "Add terminal right"
 msgstr "முனைய வலதுபுறம் சேர்க்கவும்"
 
-#: source/gx/ttyx/appwindow.d:438
+#: source/gx/ttyx/appwindow.d:439
 msgid "Add terminal down"
 msgstr "முனையத்தைச் சேர்க்கவும்"
 
-#: source/gx/ttyx/appwindow.d:444
+#: source/gx/ttyx/appwindow.d:445
 msgid "Find text in terminal"
 msgstr "முனையத்தில் உரையைக் கண்டறியவும்"
 
-#: source/gx/ttyx/appwindow.d:679
+#: source/gx/ttyx/appwindow.d:680
 msgid "Enter a new name for the session"
 msgstr "அமர்வுக்கு புதிய பெயரை உள்ளிடவும்"
 
-#: source/gx/ttyx/appwindow.d:682
+#: source/gx/ttyx/appwindow.d:683
 msgid "Change Session Name"
 msgstr "அமர்வு பெயரை மாற்றவும்"
 
-#: source/gx/ttyx/appwindow.d:766
+#: source/gx/ttyx/appwindow.d:767
 msgid "Open…"
 msgstr "திற…"
 
-#: source/gx/ttyx/appwindow.d:767 source/gx/ttyx/appwindow.d:1661
+#: source/gx/ttyx/appwindow.d:768 source/gx/ttyx/appwindow.d:1664
 #: source/gx/ttyx/prefeditor/profileeditor.d:1005
-#: source/gx/ttyx/terminal/terminal.d:3219
+#: source/gx/ttyx/terminal/terminal.d:3218
 msgid "Save"
 msgstr "சேமி"
 
-#: source/gx/ttyx/appwindow.d:768
+#: source/gx/ttyx/appwindow.d:769
 msgid "Save As…"
 msgstr "சேமிக்கவும்…"
 
-#: source/gx/ttyx/appwindow.d:774
+#: source/gx/ttyx/appwindow.d:775
 msgid "Name…"
 msgstr "பெயர்…"
 
-#: source/gx/ttyx/appwindow.d:775
+#: source/gx/ttyx/appwindow.d:776
 msgid "Synchronize Input"
 msgstr "உள்ளீட்டை ஒத்திசைக்கவும்"
 
-#: source/gx/ttyx/appwindow.d:780
+#: source/gx/ttyx/appwindow.d:781
 msgid "Keyboard Shortcuts"
 msgstr "விசைப்பலகை குறுக்குவழிகள்"
 
-#: source/gx/ttyx/appwindow.d:781
+#: source/gx/ttyx/appwindow.d:782
 #, fuzzy
 msgid "About Kumiko"
 msgstr "டிலிக்ச் பற்றி"
 
-#: source/gx/ttyx/appwindow.d:788
+#: source/gx/ttyx/appwindow.d:789
 msgid "GC"
 msgstr "சி.சி."
 
-#: source/gx/ttyx/appwindow.d:1168 source/gx/ttyx/prefeditor/prefdialog.d:1255
+#: source/gx/ttyx/appwindow.d:1169 source/gx/ttyx/prefeditor/prefdialog.d:1255
 #: source/gx/ttyx/session.d:1442
 msgid "Default"
 msgstr "இயல்புநிலை"
 
-#: source/gx/ttyx/appwindow.d:1285
+#: source/gx/ttyx/appwindow.d:1286
 msgid "There are multiple sessions open, close anyway?"
 msgstr "பல அமர்வுகள் திறக்கப்பட்டுள்ளன, எப்படியும் மூடவா?"
 
-#: source/gx/ttyx/appwindow.d:1550
+#: source/gx/ttyx/appwindow.d:1553
 #: source/gx/ttyx/prefeditor/profileeditor.d:1019
 msgid "All JSON Files"
 msgstr "அனைத்து சாதொபொகு கோப்புகளும்"
 
-#: source/gx/ttyx/appwindow.d:1554 source/gx/ttyx/prefeditor/prefdialog.d:1273
+#: source/gx/ttyx/appwindow.d:1557 source/gx/ttyx/prefeditor/prefdialog.d:1273
 #: source/gx/ttyx/prefeditor/profileeditor.d:1023
-#: source/gx/ttyx/terminal/terminal.d:3230
+#: source/gx/ttyx/terminal/terminal.d:3229
 msgid "All Files"
 msgstr "அனைத்து கோப்புகள்"
 
-#: source/gx/ttyx/appwindow.d:1563
+#: source/gx/ttyx/appwindow.d:1566
 #, c-format
 msgid "Filename '%s' does not exist"
 msgstr "கோப்பு பெயர் '%s' இல்லை"
 
-#: source/gx/ttyx/appwindow.d:1603 source/gx/ttyx/bookmark/bmchooser.d:165
+#: source/gx/ttyx/appwindow.d:1606 source/gx/ttyx/bookmark/bmchooser.d:165
 #: source/gx/ttyx/bookmark/bmeditor.d:186 source/gx/ttyx/closedialog.d:261
 #: source/gx/ttyx/prefeditor/advdialog.d:255
 #: source/gx/ttyx/prefeditor/advdialog.d:444
@@ -1454,51 +1477,51 @@ msgstr "கோப்பு பெயர் '%s' இல்லை"
 #: source/gx/ttyx/terminal/advpaste.d:178 source/gx/ttyx/terminal/layout.d:72
 #: source/gx/ttyx/terminal/password.d:499
 #: source/gx/ttyx/terminal/password.d:629
-#: source/gx/ttyx/terminal/terminal.d:3220
+#: source/gx/ttyx/terminal/terminal.d:3219
 msgid "Cancel"
 msgstr "ரத்துசெய்"
 
-#: source/gx/ttyx/appwindow.d:1611
+#: source/gx/ttyx/appwindow.d:1614
 msgid "Load Session"
 msgstr "சுமை அமர்வு"
 
-#: source/gx/ttyx/appwindow.d:1611
+#: source/gx/ttyx/appwindow.d:1614
 msgid "Open"
 msgstr "திற"
 
-#: source/gx/ttyx/appwindow.d:1634
+#: source/gx/ttyx/appwindow.d:1637
 msgid "Could not load session due to unexpected error."
 msgstr "எதிர்பாராத பிழை காரணமாக அமர்வை ஏற்ற முடியவில்லை."
 
-#: source/gx/ttyx/appwindow.d:1634
+#: source/gx/ttyx/appwindow.d:1637
 msgid "Error Loading Session"
 msgstr "பிழை ஏற்றுதல் அமர்வு"
 
-#: source/gx/ttyx/appwindow.d:1661
+#: source/gx/ttyx/appwindow.d:1664
 msgid "Save Session"
 msgstr "அமர்வை சேமிக்கவும்"
 
-#: source/gx/ttyx/appwindow.d:1693 source/gx/ttyx/appwindow.d:1712
+#: source/gx/ttyx/appwindow.d:1696 source/gx/ttyx/appwindow.d:1715
 msgid "Could not save session due to unexpected error."
 msgstr "எதிர்பாராத பிழை காரணமாக அமர்வை சேமிக்க முடியவில்லை."
 
-#: source/gx/ttyx/appwindow.d:1693 source/gx/ttyx/appwindow.d:1712
+#: source/gx/ttyx/appwindow.d:1696 source/gx/ttyx/appwindow.d:1715
 msgid "Error Saving Session"
 msgstr "பிழை சேமிப்பு அமர்வு"
 
-#: source/gx/ttyx/appwindow.d:1826
+#: source/gx/ttyx/appwindow.d:1829
 msgid "Quake mode is not supported under Wayland, running as normal window"
 msgstr "சாதாரண சாளரமாக இயங்கும் வயலேண்டின் கீழ் நிலநடுக்க பயன்முறை ஆதரிக்கப்படவில்லை"
 
-#: source/gx/ttyx/appwindow.d:1828
+#: source/gx/ttyx/appwindow.d:1831
 msgid "Quake Mode Not Supported"
 msgstr "நிலநடுக்க பயன்முறை ஆதரிக்கப்படவில்லை"
 
-#: source/gx/ttyx/appwindow.d:2301
+#: source/gx/ttyx/appwindow.d:2304
 msgid "New output displayed"
 msgstr "புதிய வெளியீடு காட்டப்படும்"
 
-#: source/gx/ttyx/appwindow.d:2309
+#: source/gx/ttyx/appwindow.d:2312
 msgid "Close session"
 msgstr "அமர்வு மூடு"
 
@@ -2070,7 +2093,7 @@ msgstr "குறுக்குவழிகள்"
 #: source/gx/ttyx/prefeditor/prefdialog.d:535
 #: source/gx/ttyx/prefeditor/prefdialog.d:758
 #: source/gx/ttyx/prefeditor/profileeditor.d:1147
-#: source/gx/ttyx/terminal/terminal.d:999
+#: source/gx/ttyx/terminal/terminal.d:1000
 msgid "Encoding"
 msgstr "குறியாக்கம்"
 
@@ -2094,7 +2117,7 @@ msgid "Delete profile"
 msgstr "சுயவிவரத்தை நீக்கு"
 
 #: source/gx/ttyx/prefeditor/prefdialog.d:355
-#: source/gx/ttyx/terminal/terminal.d:983
+#: source/gx/ttyx/terminal/terminal.d:984
 msgid "Profiles"
 msgstr "சுயவிவரங்கள்"
 
@@ -2427,7 +2450,7 @@ msgid "Split Right"
 msgstr "வலதுபுறம் பிரிந்தது"
 
 #: source/gx/ttyx/prefeditor/prefdialog.d:1660
-#: source/gx/ttyx/terminal/terminal.d:1941
+#: source/gx/ttyx/terminal/terminal.d:1940
 msgid "Clipboard"
 msgstr "இடைநிலைப் பலகை"
 
@@ -3012,7 +3035,7 @@ msgstr "(விநாடிகள்)"
 
 #: source/gx/ttyx/prefeditor/titleeditor.d:121
 #: source/gx/ttyx/terminal/terminal.d:466
-#: source/gx/ttyx/terminal/terminal.d:1480
+#: source/gx/ttyx/terminal/terminal.d:1479
 msgid "Terminal"
 msgstr "முனையத்தில்"
 
@@ -3079,7 +3102,7 @@ msgid "Could not locate session for dropped terminal"
 msgstr "கைவிடப்பட்ட முனையத்திற்கான அமர்வைக் கண்டுபிடிக்க முடியவில்லை"
 
 #: source/gx/ttyx/sidebar.d:595 source/gx/ttyx/terminal/terminal.d:501
-#: source/gx/ttyx/terminal/terminal.d:1955
+#: source/gx/ttyx/terminal/terminal.d:1954
 msgid "Close"
 msgstr "மூடு"
 
@@ -3120,8 +3143,8 @@ msgid "Unsafe Paste"
 msgstr "மேம்பட்ட பேச்ட்"
 
 #: source/gx/ttyx/terminal/advpaste.d:177
-#: source/gx/ttyx/terminal/terminal.d:1915
-#: source/gx/ttyx/terminal/terminal.d:1933
+#: source/gx/ttyx/terminal/terminal.d:1914
+#: source/gx/ttyx/terminal/terminal.d:1932
 msgid "Paste"
 msgstr "ஒட்டு"
 
@@ -3153,7 +3176,7 @@ msgstr ""
 "செயலில் உள்ள விருப்பங்கள் எப்போதும் நடைமுறையில் உள்ளன, உடனடியாக விண்ணப்பிக்கவும்.\n"
 " அமர்வு சுமை விருப்பங்கள் ஒரு அமர்வு கோப்பை ஏற்றும்போது மட்டுமே பொருந்தும்."
 
-#: source/gx/ttyx/terminal/monitor.d:149
+#: source/gx/ttyx/terminal/monitor.d:111
 msgid "Process monitoring is not enabled, this should never be called"
 msgstr "செயல்முறை கண்காணிப்பு இயக்கப்படவில்லை, இதை ஒருபோதும் அழைக்கக்கூடாது"
 
@@ -3245,18 +3268,18 @@ msgstr ""
 " %s"
 
 #: source/gx/ttyx/terminal/terminal.d:509
-#: source/gx/ttyx/terminal/terminal.d:1526
-#: source/gx/ttyx/terminal/terminal.d:1954
+#: source/gx/ttyx/terminal/terminal.d:1525
+#: source/gx/ttyx/terminal/terminal.d:1953
 msgid "Maximize"
 msgstr "அதிகரிக்க"
 
 #: source/gx/ttyx/terminal/terminal.d:519
-#: source/gx/ttyx/terminal/terminal.d:829
+#: source/gx/ttyx/terminal/terminal.d:830
 msgid "Disable input synchronization for this terminal"
 msgstr "இந்த முனையத்திற்கான உள்ளீட்டு ஒத்திசைவை முடக்கு"
 
 #: source/gx/ttyx/terminal/terminal.d:528
-#: source/gx/ttyx/terminal/terminal.d:970
+#: source/gx/ttyx/terminal/terminal.d:971
 msgid "Read-Only"
 msgstr "படிக்க மட்டும்"
 
@@ -3288,128 +3311,128 @@ msgstr "சுயவிவரத்தைத் திருத்து"
 msgid "Edit Encodings"
 msgstr "குறியாக்கங்களைத் திருத்தவும்"
 
-#: source/gx/ttyx/terminal/terminal.d:831
+#: source/gx/ttyx/terminal/terminal.d:832
 msgid "Enable input synchronization for this terminal"
 msgstr "இந்த முனையத்திற்கான உள்ளீட்டு ஒத்திசைவை இயக்கவும்"
 
-#: source/gx/ttyx/terminal/terminal.d:871
+#: source/gx/ttyx/terminal/terminal.d:872
 msgid "Library Not Loaded"
 msgstr "நூலகம் ஏற்றப்படவில்லை"
 
-#: source/gx/ttyx/terminal/terminal.d:871
+#: source/gx/ttyx/terminal/terminal.d:872
 #, c-format
 msgid ""
 "The library %s could not be loaded, password functionality is unavailable."
 msgstr "நூலகம் %s ஏற்ற முடியவில்லை, கடவுச்சொல் செயல்பாடு கிடைக்கவில்லை."
 
-#: source/gx/ttyx/terminal/terminal.d:969
+#: source/gx/ttyx/terminal/terminal.d:970
 msgid "Find…"
 msgstr "கண்டுபிடி…"
 
-#: source/gx/ttyx/terminal/terminal.d:976
+#: source/gx/ttyx/terminal/terminal.d:977
 msgid "Password..."
 msgstr "கடவுச்சொல் ..."
 
-#: source/gx/ttyx/terminal/terminal.d:977
+#: source/gx/ttyx/terminal/terminal.d:978
 msgid "Bookmark..."
 msgstr "புக்மார்க்கு ..."
 
-#: source/gx/ttyx/terminal/terminal.d:978
+#: source/gx/ttyx/terminal/terminal.d:979
 msgid "Add Bookmark..."
 msgstr "புக்மார்க்கைச் சேர்க்கவும் ..."
 
-#: source/gx/ttyx/terminal/terminal.d:982
+#: source/gx/ttyx/terminal/terminal.d:983
 msgid "Assistants"
 msgstr "உதவியாளர்கள்"
 
-#: source/gx/ttyx/terminal/terminal.d:989
+#: source/gx/ttyx/terminal/terminal.d:990
 msgid "Show File Browser..."
 msgstr "காட்டு கோப்பு Browser..."
 
-#: source/gx/ttyx/terminal/terminal.d:993
+#: source/gx/ttyx/terminal/terminal.d:994
 msgid "Save Output…"
 msgstr "வெளியீட்டைச் சேமிக்கவும்…"
 
-#: source/gx/ttyx/terminal/terminal.d:994
+#: source/gx/ttyx/terminal/terminal.d:995
 msgid "Refresh"
 msgstr ""
 
-#: source/gx/ttyx/terminal/terminal.d:995
-#: source/gx/ttyx/terminal/terminal.d:1948
+#: source/gx/ttyx/terminal/terminal.d:996
+#: source/gx/ttyx/terminal/terminal.d:1947
 msgid "Secure Clear"
 msgstr ""
 
-#: source/gx/ttyx/terminal/terminal.d:1000
+#: source/gx/ttyx/terminal/terminal.d:1001
 msgid "Layout Options…"
 msgstr "தளவமைப்பு விருப்பங்கள்…"
 
-#: source/gx/ttyx/terminal/terminal.d:1004
+#: source/gx/ttyx/terminal/terminal.d:1005
 msgid "Monitor Silence"
 msgstr "ம .னத்தை கண்காணிக்கவும்"
 
-#: source/gx/ttyx/terminal/terminal.d:1007
+#: source/gx/ttyx/terminal/terminal.d:1008
 msgid "Other"
 msgstr "மற்றொன்று"
 
-#: source/gx/ttyx/terminal/terminal.d:1016
+#: source/gx/ttyx/terminal/terminal.d:1017
 msgid "Add Right"
 msgstr "வலதுபுறம் சேர்க்கவும்"
 
-#: source/gx/ttyx/terminal/terminal.d:1020
+#: source/gx/ttyx/terminal/terminal.d:1021
 msgid "Add Down"
 msgstr "கீழே சேர்க்கவும்"
 
-#: source/gx/ttyx/terminal/terminal.d:1132
+#: source/gx/ttyx/terminal/terminal.d:1133
 msgid "Terminal Activity"
 msgstr "முனைய செயல்பாடு"
 
-#: source/gx/ttyx/terminal/terminal.d:1493
+#: source/gx/ttyx/terminal/terminal.d:1492
 msgid "Not Enabled"
 msgstr "இயக்கப்படவில்லை"
 
-#: source/gx/ttyx/terminal/terminal.d:1523
-#: source/gx/ttyx/terminal/terminal.d:1954
+#: source/gx/ttyx/terminal/terminal.d:1522
+#: source/gx/ttyx/terminal/terminal.d:1953
 msgid "Restore"
 msgstr "மீட்டமை"
 
-#: source/gx/ttyx/terminal/terminal.d:1797
+#: source/gx/ttyx/terminal/terminal.d:1796
 #, fuzzy
 msgid "Kumiko Custom Notification"
 msgstr "டிலிக்ச் தனிப்பயன் அறிவிப்பு"
 
-#: source/gx/ttyx/terminal/terminal.d:1900
+#: source/gx/ttyx/terminal/terminal.d:1899
 msgid "Open Link"
 msgstr "இணைப்பை திற"
 
-#: source/gx/ttyx/terminal/terminal.d:1901
+#: source/gx/ttyx/terminal/terminal.d:1900
 msgid "Copy Link Address"
 msgstr "இணைப்பு முகவரியை நகலெடுக்கவும்"
 
-#: source/gx/ttyx/terminal/terminal.d:1911
-#: source/gx/ttyx/terminal/terminal.d:1921
+#: source/gx/ttyx/terminal/terminal.d:1910
+#: source/gx/ttyx/terminal/terminal.d:1920
 msgid "Copy"
 msgstr "நகலெடு"
 
-#: source/gx/ttyx/terminal/terminal.d:1913
-#: source/gx/ttyx/terminal/terminal.d:1927
+#: source/gx/ttyx/terminal/terminal.d:1912
+#: source/gx/ttyx/terminal/terminal.d:1926
 msgid "Copy as HTML"
 msgstr "உஉகுமொ ஆக நகலெடுக்கவும்"
 
-#: source/gx/ttyx/terminal/terminal.d:1916
-#: source/gx/ttyx/terminal/terminal.d:1938
+#: source/gx/ttyx/terminal/terminal.d:1915
+#: source/gx/ttyx/terminal/terminal.d:1937
 msgid "Select All"
 msgstr "அனைத்தையும் தெரிவுசெய்"
 
-#: source/gx/ttyx/terminal/terminal.d:1959
+#: source/gx/ttyx/terminal/terminal.d:1958
 msgid "Synchronize input"
 msgstr "உள்ளீட்டை ஒத்திசைக்கவும்"
 
-#: source/gx/ttyx/terminal/terminal.d:2131
+#: source/gx/ttyx/terminal/terminal.d:2130
 #, c-format
 msgid "Could not check file '%s' due to error '%s'"
 msgstr "பிழை '%s' காரணமாக '%s' கோப்பை சரிபார்க்க முடியவில்லை"
 
-#: source/gx/ttyx/terminal/terminal.d:2138
+#: source/gx/ttyx/terminal/terminal.d:2137
 #, c-format
 msgid ""
 "Remote file URIs are not supported with hyperlinks.\n"
@@ -3418,95 +3441,95 @@ msgstr ""
 "தொலை கோப்பு யூரி கள் ஐப்பர்லிங்க்களுடன் ஆதரிக்கப்படவில்லை.\n"
 " யூரி '%s'"
 
-#: source/gx/ttyx/terminal/terminal.d:2139
+#: source/gx/ttyx/terminal/terminal.d:2138
 msgid "Remote File URI Unsupported"
 msgstr "தொலை கோப்பு யூரி ஆதரிக்கப்படவில்லை"
 
-#: source/gx/ttyx/terminal/terminal.d:2178
-#: source/gx/ttyx/terminal/terminal.d:2594
+#: source/gx/ttyx/terminal/terminal.d:2177
+#: source/gx/ttyx/terminal/terminal.d:2593
 #, c-format
 msgid "Custom link regex '%s' has an error, ignoring"
 msgstr "தனிப்பயன் இணைப்பு ரீசெக்ச் '%s' ஒரு பிழையைக் கொண்டுள்ளது, புறக்கணிக்கிறது"
 
-#: source/gx/ttyx/terminal/terminal.d:2179
+#: source/gx/ttyx/terminal/terminal.d:2178
 msgid "Regular Expression Error"
 msgstr "வழக்கமான வெளிப்பாடு பிழை"
 
-#: source/gx/ttyx/terminal/terminal.d:2202
+#: source/gx/ttyx/terminal/terminal.d:2201
 #, c-format
 msgid ""
 "Refusing to open link with a disallowed scheme.\n"
 "URI was '%s'"
 msgstr ""
 
-#: source/gx/ttyx/terminal/terminal.d:2203
+#: source/gx/ttyx/terminal/terminal.d:2202
 msgid "Link Scheme Not Allowed"
 msgstr ""
 
-#: source/gx/ttyx/terminal/terminal.d:2211
+#: source/gx/ttyx/terminal/terminal.d:2210
 #, c-format
 msgid "Could not open match '%s'"
 msgstr "'%s' போட்டியைத் திறக்க முடியவில்லை"
 
-#: source/gx/ttyx/terminal/terminal.d:2212
+#: source/gx/ttyx/terminal/terminal.d:2211
 msgid "Error Opening Match"
 msgstr "பிழை திறக்கும் போட்டி"
 
-#: source/gx/ttyx/terminal/terminal.d:2550
+#: source/gx/ttyx/terminal/terminal.d:2549
 #, c-format
 msgid "Unexpected error occurred when adding link regex: %s"
 msgstr "இணைப்பு ரீசெக்ச் சேர்க்கும்போது எதிர்பாராத பிழை ஏற்பட்டது: %s"
 
-#: source/gx/ttyx/terminal/terminal.d:2766
+#: source/gx/ttyx/terminal/terminal.d:2765
 msgid "Unexpected error occurred, no additional information available"
 msgstr "எதிர்பாராத பிழை ஏற்பட்டது, கூடுதல் தகவல்கள் எதுவும் கிடைக்கவில்லை"
 
-#: source/gx/ttyx/terminal/terminal.d:2776
+#: source/gx/ttyx/terminal/terminal.d:2775
 #, c-format
 msgid "Unexpected error occurred: %s"
 msgstr "எதிர்பாராத பிழை ஏற்பட்டது: %s"
 
-#: source/gx/ttyx/terminal/terminal.d:3216
+#: source/gx/ttyx/terminal/terminal.d:3215
 msgid "Save Terminal Output"
 msgstr "முனைய வெளியீட்டைச் சேமிக்கவும்"
 
-#: source/gx/ttyx/terminal/terminal.d:3226
+#: source/gx/ttyx/terminal/terminal.d:3225
 msgid "All Text Files"
 msgstr "அனைத்து உரை கோப்புகளும்"
 
-#: source/gx/ttyx/terminal/terminal.d:3431
+#: source/gx/ttyx/terminal/terminal.d:3432
 msgid "This session wants to run a command:"
 msgstr ""
 
-#: source/gx/ttyx/terminal/terminal.d:3434
+#: source/gx/ttyx/terminal/terminal.d:3435
 #, fuzzy
 msgid "Run session command?"
 msgstr "அமர்வு சுமை"
 
-#: source/gx/ttyx/terminal/terminal.d:3446
+#: source/gx/ttyx/terminal/terminal.d:3447
 msgid "Open Shell"
 msgstr ""
 
-#: source/gx/ttyx/terminal/terminal.d:3447
+#: source/gx/ttyx/terminal/terminal.d:3448
 #, fuzzy
 msgid "Run Command"
 msgstr "கட்டளை"
 
-#: source/gx/ttyx/terminal/terminal.d:3923
+#: source/gx/ttyx/terminal/terminal.d:3925
 #, c-format
 msgid "The child process exited normally with status %d"
 msgstr "குழந்தை செயல்முறை பொதுவாக நிலை %d உடன் வெளியேறியது"
 
-#: source/gx/ttyx/terminal/terminal.d:3924
+#: source/gx/ttyx/terminal/terminal.d:3926
 #, c-format
 msgid "The child process was aborted by signal %d."
 msgstr "குழந்தை செயல்முறை சமிக்ஞை %d ஆல் கைவிடப்பட்டது."
 
-#: source/gx/ttyx/terminal/terminal.d:3925
+#: source/gx/ttyx/terminal/terminal.d:3927
 msgid "The child process was aborted."
 msgstr "குழந்தை செயல்முறை கைவிடப்பட்டது."
 
-#: source/gx/ttyx/terminal/terminal.d:3934
+#: source/gx/ttyx/terminal/terminal.d:3936
 msgid "Relaunch"
 msgstr "மீண்டும் தொடங்கவும்"
 
