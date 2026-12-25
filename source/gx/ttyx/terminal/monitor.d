@@ -3,22 +3,14 @@
  * distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 /*
- * giD port of source/gx/ttyx/terminal/monitor.d. Single-line difference:
- * the original's only GtkD coupling was `import vtec.vtetypes;` for the GPid
- * alias -- replaced by `glib.types : GPid = Pid` (both are plain int). All
- * logic, threading, and unit tests are byte-identical to the original.
- * NOTE: still imports gx.ttyx.application for `tilix.processMonitor`
- * (satisfied by the porting stub until application.d is integrated).
+ * giD port of source/gx/ttyx/terminal/monitor.d. The original polled from a
+ * thread of its own; see ProcessMonitor for why this one must not.
  */
 module gx.ttyx.terminal.monitor;
 
 import core.sys.posix.unistd;
-import core.thread;
 
-import std.concurrency;
-import std.datetime;
 import std.experimental.logger;
-import std.parallelism;
 
 import glib.types : GPid = Pid;
 
@@ -57,86 +49,56 @@ struct ProcessInfo {
 
 /**
  * Class that monitors processes to see if new child processes have been
- * started or finished and raises an event if detected. This class uses
- * a separate thread to monitor the processes and a timeoutDelegate to
- * trigger the actual events to the terminals.
+ * started or finished and raises an event if detected.
+ *
+ * It polls from a main loop timer, not from a thread. Reading /proc allocates,
+ * so with a thread most garbage collections started there, and a collection
+ * runs the finalizers of whatever it frees: under giD those drop the last
+ * reference to GTK widgets, which must happen on the main thread. The work is
+ * a few small /proc reads for each terminal.
  */
 class ProcessMonitor {
 private:
-    Tid tid;
-    bool running = false;
+    ProcessStatus[GPid] processes;
+    bool polling = false;
 
-    bool fireEvents() {
-        synchronized {
-            foreach(process; processes) {
-                if (process.eventType != MonitorEventType.NONE) {
-                    auto info = ProcessInfo(
-                        cast(pid_t) process.activePid,
-                        cast(string) process.activeName,
-                        cast(bool) process.activeIsRoot,
-                        cast(bool) process.activeIsSSH
-                    );
-                    onChildProcess.emit(process.eventType, process.gpid, info);
-                    process.eventType = MonitorEventType.NONE;
-                }
+    bool poll() {
+        // Stop when there is nothing left to watch; addProcess() restarts it.
+        if (processes.length == 0) {
+            polling = false;
+            return false;
+        }
+        // A copy, as a listener may add or remove a process
+        foreach (process; processes.values) {
+            if (process.update()) {
+                onChildProcess.emit(MonitorEventType.STARTED, process.gpid, process.info);
             }
         }
-        return running;
+        return true;
     }
 
     static ProcessMonitor _instance;
 
 public:
-    this() {
-
-    }
-
-    ~this() {
-        // Intentionally empty. stop() calls trace() via std.logger, which
-        // synchronizes on an Object monitor. When ~this() fires during GC
-        // termination (rt_term), the monitor subsystem has already been
-        // torn down and _d_monitorenter segfaults in rt.monitor_.ensureMonitor.
-        // The spawned worker thread is reaped by the D runtime's thread
-        // cleanup on process exit, so there's nothing useful left to do here.
-    }
-
-    void start() {
-        running = true;
-        tid = spawn(&monitorProcesses, SLEEP_CONSTANT_MS, thisTid);
-        threadsAddTimeoutDelegate(SLEEP_CONSTANT_MS, &fireEvents);
-        trace("Started process monitoring");
-    }
-
-    void stop() {
-        if (!running) return;
-        tid.send(true);
-        running = false;
-        trace("Stopped process monitoring");
-    }
 
     /**
      * Add a process for monitoring
      */
     void addProcess(GPid gpid) {
-        synchronized {
-            if (gpid !in processes) {
-                shared ProcessStatus status = new shared(ProcessStatus)(gpid);
-                processes[gpid] = status;
-            }
+        if (gpid !in processes) {
+            processes[gpid] = new ProcessStatus(gpid);
         }
-        if (!running) start();
+        if (!polling) {
+            polling = true;
+            threadsAddTimeoutDelegate(POLL_INTERVAL_MS, &poll);
+        }
     }
 
     /**
      * Remove a process for monitoring
      */
     void removeProcess(GPid gpid) {
-        synchronized {
-            if (gpid in processes) {
-                processes.remove(gpid);
-                if (running && processes.length == 0) stop();
-            }
-        }
+        processes.remove(gpid);
     }
 
     /**
@@ -157,68 +119,40 @@ public:
 
 private:
 
-/**
- * Constant used for sleep time between checks.
- */
-enum SLEEP_CONSTANT_MS = 300;
+/// Time between checks.
+enum POLL_INTERVAL_MS = 300;
 
 /**
- * List of processes being monitored.
+ * The last known foreground process of a single terminal
  */
-shared ProcessStatus[GPid] processes;
-
-void monitorProcesses(int sleep, Tid tid) {
-    bool abort = false;
-    while (!abort) {
-        synchronized {
-            // For each monitored terminal, query only its foreground process
-            // instead of scanning all PIDs on the system.
-            foreach(process; processes) {
-                auto fg = getForegroundProcess(process.gpid);
-                if (fg.isValid()) {
-                    bool isRoot = checkProcessTreeForRoot(fg.pid);
-                    bool isSSH = isSSHProcess(fg.name);
-                    if (fg.pid != process.activePid
-                            || isRoot != process.activeIsRoot
-                            || isSSH != process.activeIsSSH) {
-                        process.activeName = fg.name;
-                        process.activePid = fg.pid;
-                        process.activeIsRoot = isRoot;
-                        process.activeIsSSH = isSSH;
-                        process.eventType = MonitorEventType.STARTED;
-                    }
-                } else if (process.activePid != -1) {
-                    // Foreground process exited (shell is back in foreground).
-                    // Clear SSH and root indicators.
-                    process.activeName = "";
-                    process.activePid = -1;
-                    process.activeIsRoot = false;
-                    process.activeIsSSH = false;
-                    process.eventType = MonitorEventType.STARTED;
-                }
-            }
-        }
-        receiveTimeout(dur!("msecs")( sleep ),
-                (bool msg) {
-                    if (msg) abort = true;
-                }
-        );
-    }
-}
-
-/**
- * Status of a single process
- */
-shared class ProcessStatus {
+class ProcessStatus {
+    /// The terminal's shell
     GPid gpid;
-    pid_t activePid = -1;
-    string activeName = "";
-    bool activeIsRoot = false;
-    bool activeIsSSH = false;
-    MonitorEventType eventType = MonitorEventType.NONE;
+    /// What runs in front of it; pid is -1 while the shell itself does
+    ProcessInfo info = ProcessInfo(-1, "", false, false);
 
     this(GPid gpid) {
         this.gpid = gpid;
+    }
+
+    /**
+     * Query only the foreground process instead of scanning all PIDs on the
+     * system.
+     *
+     * Returns: true if anything changed since the last time.
+     */
+    bool update() {
+        ProcessInfo current = ProcessInfo(-1, "", false, false);
+        auto fg = getForegroundProcess(gpid);
+        if (fg.isValid()) {
+            current = ProcessInfo(fg.pid, fg.name, checkProcessTreeForRoot(fg.pid), isSSHProcess(fg.name));
+        }
+        // The name alone does not count, as before: it changes on exec
+        bool changed = current.pid != info.pid
+                || current.isRoot != info.isRoot
+                || current.isSSH != info.isSSH;
+        if (changed) info = current;
+        return changed;
     }
 }
 
@@ -234,16 +168,23 @@ unittest {
 }
 
 unittest {
-    // stop() when not running is a no-op and must not segfault.
-    // Regression test for the ~this() / rt_term crash: before the fix,
-    // stop() unconditionally called trace() via std.logger; during GC
-    // termination (rt_term) the logger's Object monitor is already torn
-    // down, causing _d_monitorenter to segfault.
+    // Nothing runs in front of init, so there is nothing to report
+    auto status = new ProcessStatus(1);
+    assert(!status.update());
+    assert(status.info.pid == -1);
+}
+
+unittest {
+    // Polling ends once the last process is gone, and removing one that is
+    // not monitored is harmless
     ProcessMonitor monitor = new ProcessMonitor();
-    assert(!monitor.running);
-    monitor.stop(); // early-return path: running == false
-    monitor.stop(); // second call must also be safe
-    assert(!monitor.running);
+    monitor.removeProcess(1);
+    monitor.processes[1] = new ProcessStatus(1);
+    monitor.polling = true;
+    assert(monitor.poll());
+    monitor.removeProcess(1);
+    assert(!monitor.poll());
+    assert(!monitor.polling);
 }
 
 unittest {
