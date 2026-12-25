@@ -146,6 +146,7 @@ import gtk.window_group : WindowGroup;
 
 import pango.types : EllipsizeMode;
 
+import gx.gtk.collect;
 import gx.gtk.actions;
 import gx.gtk.cairo;
 import gx.gtk.dialog;
@@ -1292,6 +1293,8 @@ private:
         _destroyed = true;
         tilix.withdrawNotification(uuid);
         tilix.removeAppWindow(this);
+        // The window itself is only freed by a collection
+        collectLater();
         sessionActions.destroy();
         sessionActions = null;
         saSyncInput  = null;
