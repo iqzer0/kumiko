@@ -69,6 +69,7 @@ import vte.regex : VRegex = Regex;
 import vte.terminal : VTE = Terminal;
 
 import gx.gtk.actions;
+import gx.gtk.dispose : disconnectActions, disconnectAll;
 import gx.gtk.vte;
 import gx.i18n.l10n;
 
@@ -309,10 +310,6 @@ public:
                 updateActionsState();
         });
 
-        this.connectDestroy(delegate() {
-            this.vte = null;
-            this.terminalActions = null;
-        });
         // GTK4: focus-in/out-event -> EventControllerFocus enter/leave. The
         // callback receives the controller, not the widget, so the widget the
         // events describe is captured from the enclosing scope instead.
@@ -326,6 +323,17 @@ public:
             onSearchEntryFocusOut.emit(seSearch);
         });
         seSearch.addController(focusController);
+    }
+
+    /**
+     * Let go of the terminal. Part of Terminal.release(), which also
+     * disconnects the widgets of the search bar.
+     */
+    void release() {
+        disconnectActions(sagSearch);
+        disconnectAll(gsSettings);
+        vte = null;
+        terminalActions = null;
     }
 
     void focusSearchEntry() {

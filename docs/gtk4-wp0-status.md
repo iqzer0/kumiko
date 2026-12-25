@@ -680,9 +680,17 @@ cannot check, roughly in order of user visibility:
   - Same cause, also fixed: Preferences reopened with an empty sidebar, and a
     closed window kept reacting to settings, which crashed it once its actions
     were released. Listeners are now disconnected on close.
-  - **Still open:** a closed tab keeps about 1.7 MB and 3 file handles (its pty
-    and two emptied scrollback files) until a GC. `vte.setPty(null)` would free
-    the pty but crashes in VTE 0.84.3.
+  - **Leak, fixed:** closed terminals were never freed. A giD wrapper keeps its
+    connected delegates alive, those keep the terminal alive, and the cycle runs
+    through C where the GC cannot see it. `Terminal.release()` breaks it with
+    `gx.gtk.dispose`, and `collectLater()` then frees it. Anything new that a
+    terminal connects to outside its own widgets has to be released there too
+    (as the scrollbar's adjustment, the actions and the badge's draw function).
+  - The process monitor polls from the main loop now, not from a thread: most
+    collections started in that thread, and freed GTK objects from it.
+  - Do not `unparent()` a child of a `ScrolledWindow` or `Paned`; they keep a
+    pointer to it. Use the parent's own setter.
+  - `vte.setPty(null)` crashes in VTE 0.84.3, in any program.
 
 ### Still open (tracked)
 

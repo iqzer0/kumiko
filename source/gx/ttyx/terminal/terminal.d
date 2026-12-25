@@ -218,6 +218,7 @@ import vte.terminal : VTE = Terminal;
 import vte.types : Format, PtyFlags, WriteFlags;
 
 import gx.gtk.actions;
+import gx.gtk.dispose : disconnectActions, disconnectAll, disconnectTree;
 import gx.gtk.cairo;
 import gx.gtk.widgetimage;
 import gx.gtk.color;
@@ -3605,6 +3606,27 @@ public:
         if (vteDecor !is null) vteDecor.queueDraw();
     }
 
+    /**
+     * End the terminal for good: finalizeTerminal(), then break the reference
+     * cycles that would keep it in memory, see gx.gtk.dispose. It must be out
+     * of its session and not be used afterwards.
+     */
+    void release() {
+        // finalizeTerminal() clears these
+        Widget[] detached = [vte, rFind, pmContext];
+        Adjustment adjustment = getAdjustment();
+        SimpleActionGroup actions = sagTerminalActions;
+        SearchRevealer search = rFind;
+        finalizeTerminal();
+        if (search !is null) search.release();
+        foreach (widget; detached) disconnectTree(widget);
+        disconnectTree(this);
+        disconnectActions(actions);
+        disconnectAll(adjustment);
+        // Not a signal, but it holds this terminal all the same
+        if (vteDecor !is null) vteDecor.setDrawFunc(null);
+    }
+
     void finalizeTerminal() {
         // Disconnect all the VTE handlers, check for null since this
         // method can be called multiple times
@@ -3664,20 +3686,12 @@ public:
 
         if (vte !is null) {
             // GTK4: the VTE lives on until a GC, and its scrollback with it, in
-            // memory and in files under $TMPDIR. Empty it now. (Dropping the
-            // pty here as well would be neater, but setPty(null) crashes in
-            // VTE 0.84.)
+            // memory and in files under $TMPDIR. Empty it now.
             vte.reset(true, true);
         }
 
-        if (vte !is null && !inDestruction()) {
-            //Workaround for #589. GTK4: GtkBin is gone and there is no generic
-            //Container.remove; Widget.unparent() is the direct "detach from
-            //whatever parent this has" idiom.
-            if (vte.getParent() !is null) {
-                vte.unparent();
-            }
-        }
+        // GTK4: the VTE stays in its parent. unparent() here, once a workaround
+        // for #589, left the ScrolledWindow with a pointer to a freed child.
         vte = null;
     }
 

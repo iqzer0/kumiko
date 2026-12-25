@@ -85,6 +85,7 @@ import gtk.types : Align, Allocation, Orientation, ResponseType;
 import gtk.widget : Widget;
 import gtk.window : Window;
 
+import gx.gtk.dispose : collectLater;
 import gx.gtk.cairo;
 import gx.gtk.dialog;
 import gx.gtk.threads;
@@ -606,11 +607,17 @@ private:
         //descend from Container
         Widget container = terminal.getParent();
         // GTK4: no Container.remove — the parent is a Box or a Stack, each with
-        // its own remove. gtk_widget_destroy is gone too: unparenting the
-        // now-empty container releases it through its refcount.
+        // its own remove. gtk_widget_destroy is gone too: taking the now-empty
+        // container out of the Paned releases it through its refcount. Not with
+        // unparent(), which leaves the Paned with a pointer to a freed child.
         if (auto box = cast(Box) container) box.remove(terminal);
         else if (auto stack = cast(Stack) container) stack.remove(terminal);
-        if (container !is null) container.unparent();
+        if (container !is null) {
+            if (auto emptied = cast(Paned) container.getParent()) {
+                if (emptied.getStartChild() !is null && emptied.getStartChild()._cPtr == container._cPtr) emptied.setStartChild(null);
+                else emptied.setEndChild(null);
+            }
+        }
 
         // Auto-equalize panes on close when enabled: after removing a
         // paned from a chain, re-equalize the remaining panes.
@@ -741,9 +748,10 @@ private:
 
     void closeTerminal(Terminal terminal) {
         removeTerminal(terminal);
-        terminal.finalizeTerminal();
-        // GTK4: no gtk_widget_destroy. removeTerminal() unparented it and
-        // finalizeTerminal() released its resources; the refcount frees it.
+        // GTK4: no gtk_widget_destroy. removeTerminal() unparented it, and
+        // release() makes it garbage.
+        terminal.release();
+        collectLater();
     }
 
     /**
@@ -1518,7 +1526,8 @@ public:
         while (terminals.length > 0) {
             Terminal terminal = terminals[$ - 1];
             removeTerminalReferences(terminal);
-            terminal.finalizeTerminal();
+            terminal.release();
+            collectLater();
         }
         mruTerminals.length = 0;
     }
